@@ -300,7 +300,7 @@ export const experiences = [
     name: 'Crealogix',
     date: 'crealogixDate',
     city: 'barcelona',
-    companyLink: 'https://www.linkedin.com/company/crealogix/',
+    companyLink: 'https://axendia.crealogix.com/',
     position: 'crealogixPosition',
     description: 'crealogixDescription',
     skills: [
