@@ -26,9 +26,8 @@ button,
 }
 
 .badge {
-  color: theme-color('primary');
-  background-color: theme-color('secondary');
-  transition: $transition-base;
+  color: $body-color;
+  background-color: $gray-300;
   cursor: pointer;
 
   &:hover {

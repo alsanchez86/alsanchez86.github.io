@@ -41,14 +41,17 @@ const posts = (
         const postUrl = getRelativeLocaleUrl(locale, `/blog/${slug}`);
 
         return (
-          <article>
-            <a class="post" href={postUrl}>
+          <article class="post">
+            <a href={postUrl}>
               <div class="post-metadata">
                 <small>
                   <Date date={post.data.date} />
                 </small>
 
-                <small>Tiempo de lectura: 5 min.</small>
+                <small>
+                  {getTranslation(t, 'readingTime')}: {post.data.readingTime}{' '}
+                  min.
+                </small>
               </div>
 
               <header>
@@ -71,13 +74,13 @@ const posts = (
               </header>
 
               <p>{post.data.description}</p>
-
-              <div class="skill-item-batch">
-                {post.data.skills.map((name) => (
-                  <SkillBadge name={name} />
-                ))}
-              </div>
             </a>
+
+            <div class="skill-item-batch">
+              {post.data.skills.map((name) => (
+                <SkillBadge name={name} />
+              ))}
+            </div>
           </article>
         );
       })}

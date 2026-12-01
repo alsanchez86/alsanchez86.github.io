@@ -101,27 +101,6 @@
   }
 }
 
-// .progress-item-is-important {
-//   &.progress-item-animated-completed {
-//     .progress-header {
-//       .progress-icon,
-//       .progress-name {
-//         color: theme-color('primary');
-//       }
-//     }
-
-//     .progress {
-//       .progress-bar {
-//         border-color: theme-color('primary');
-
-//         .progress-value {
-//           color: theme-color('primary');
-//         }
-//       }
-//     }
-//   }
-// }
-
 @include media-breakpoint-up(md) {
   .skills-grid {
     column-count: 2;
@@ -135,6 +114,31 @@
 
       &:last-child {
         margin-bottom: 0;
+      }
+    }
+  }
+
+  .progress-item-animated-completed {
+    &:has(.progress .progress-bar:hover) {
+      .progress-header {
+        color: theme-color('primary');
+
+        .progress-icon,
+        .progress-name {
+          color: theme-color('primary');
+        }
+      }
+    }
+
+    .progress {
+      .progress-bar {
+        &:hover {
+          border-color: theme-color('primary');
+
+          .progress-value {
+            color: theme-color('primary');
+          }
+        }
       }
     }
   }

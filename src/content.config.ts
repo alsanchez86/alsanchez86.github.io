@@ -15,6 +15,7 @@ const blog = defineCollection({
       updatedDate: z.coerce.date().optional(),
       image: z.optional(image()),
       skills: z.array(z.enum(skills)).default([]),
+      readingTime: z.number(),
     }),
 });
 

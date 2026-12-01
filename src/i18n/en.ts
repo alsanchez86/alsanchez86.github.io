@@ -346,4 +346,5 @@ export const en = {
   ximdexDescription:
     '<p>Full Stack Developer and Technical Support Specialist focused on the construction and evolution of <strong>Ximdex</strong>, an <strong>XML</strong>-based semantic CMS designed for advanced structured content management and web accessibility (<strong>WCAG 2.0</strong>).</p><p>Developed core platform modules—including <strong>XFIND</strong>, <strong>XOWL</strong>, <strong>XLYRE</strong>, and <strong>XRANK</strong>—and built web portals for organizations such as the <strong>Spanish Data Protection Agency (AEPD)</strong>, the <strong>BRAE</strong> platform, and the <strong>Open Ximdex Evolution</strong> corporate site.</p><p>Handled end-to-end fullstack development with <strong>PHP</strong>, <strong>JavaScript</strong>, <strong>AngularJS</strong>, <strong>Apache Solr</strong>, and <strong>Elasticsearch</strong>, alongside production deployments, testing, project documentation, and direct client technical support for agile incident resolution.</p>',
   ximdexPosition: 'Fullstack Developer and Technical Support',
+  readingTime: 'Reading time',
 } as const;

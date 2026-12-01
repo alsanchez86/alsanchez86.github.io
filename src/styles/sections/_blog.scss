@@ -3,29 +3,23 @@
     margin-bottom: $spacer * 2;
   }
 
-  a.post {
-    display: block;
+  .post {
     margin-bottom: $spacer * 3;
 
-    &:hover,
-    &:focus-visible {
-      h3.post-title {
-        color: theme-color('primary');
+    a {
+      display: block;
+      color: $body-color;
 
-        .bi-arrow-right-short {
-          transform: translateX(0.25rem);
+      &:hover,
+      &:focus-visible {
+        h3.post-title {
+          color: theme-color('primary');
+
+          .bi-arrow-right-short {
+            transform: translateX(0.25rem);
+          }
         }
       }
-
-      .badge {
-        color: theme-color('primary');
-        background-color: theme-color('secondary');
-      }
-    }
-
-    .badge {
-      color: $body-color;
-      background-color: $gray-300;
     }
   }
 
