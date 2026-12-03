@@ -26,6 +26,41 @@
       margin: 0;
     }
   }
+
+  .disc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacer;
+    margin-bottom: $spacer;
+
+    .disc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 20px);
+      grid-template-rows: repeat(2, 20px);
+      border: 1px dashed $gray-300;
+
+      .cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.is-active {
+          color: $indigo;
+          background-color: $lavender;
+        }
+      }
+    }
+
+    .disc-info-title {
+      margin-bottom: 0;
+      font-size: $font-size-xs;
+
+      a {
+        color: theme-color('primary');
+      }
+    }
+  }
 }
 
 @include media-breakpoint-down(md) {
