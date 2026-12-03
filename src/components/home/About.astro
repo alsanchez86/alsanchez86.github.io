@@ -41,12 +41,13 @@ const { t } = Astro.locals;
 
           <div class="disc-info">
             <p class="disc-info-title">
-              DISC Profile:{' '}
+              {getTranslation(t, 'discProfile')}:{' '}
               <a
                 href="https://www.discprofile.com/disc-styles/dominance"
                 target="_blank"
+                rel="noopener noreferrer"
               >
-                D (Dominance)
+                {getTranslation(t, 'discDominance')}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="16"
@@ -61,7 +62,7 @@ const { t } = Astro.locals;
               </a>
             </p>
 
-            <small>Results | Decisions | Performance | Challenges</small>
+            <small>{getTranslation(t, 'discTraits')}</small>
           </div>
         </div>
 

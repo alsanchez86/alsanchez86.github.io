@@ -32,6 +32,7 @@ export const es = {
   blade: 'Blade',
   bladeTKey:
     'Uso avanzado del sistema de plantillas de Laravel, inyección de componentes, directivas condicionales y layouts maestros para generar vistas dinámicas y mantenibles en aplicaciones web modernas.',
+  blogTitle: 'Blog',
   bootstrap: 'Bootstrap',
   bootstrapTKey:
     'Dominio integral del framework para la maquetación rápida de interfaces con enfoque Mobile First. Uso exhaustivo del sistema de rejilla flexible, personalización avanzada de variables vía SCSS y adaptación estructural de componentes preconstruidos.',
@@ -79,6 +80,9 @@ export const es = {
     '<p>Arquitecto de software con <strong>más de 15 años de experiencia</strong> especializado en aplicaciones web escalables de alta concurrencia, sistemas de componentes UI e integración de flujos agénticos e IA, respaldado por un perfil fullstack, bases de datos y sistemas que facilita una visión global de la infraestructura y el producto.</p><p>Enfocado en maximizar la calidad del software (Clean Code, testing automatizado, control de deuda técnica) y liderar equipos, traduciendo los objetivos de negocio en estándares arquitectónicos sólidos y sostenibles.</p>',
   design: 'Diseño',
   devopsAndSystems: 'DevOps y sistemas',
+  discDominance: 'D (Dominancia)',
+  discProfile: 'Perfil DISC',
+  discTraits: 'Resultados | Decisiones | Rendimiento | Retos',
   docker: 'Docker',
   dockerTKey:
     'Despliegue ágil mediante la contenedorización de servicios, orquestación básica con Docker Compose, creación de imágenes personalizadas y aislamiento de entornos para homogeneizar el flujo desde desarrollo hasta producción.',
@@ -263,6 +267,7 @@ export const es = {
   react: 'React',
   reactTKey:
     'Sólido dominio en la creación de componentes funcionales, gestión del ciclo de vida y estado mediante hooks (useState, useEffect, useMemo, useCallback), renderizado condicional, optimización de rendimiento y arquitecturas de interfaz reutilizables.',
+  readingTime: 'Tiempo de lectura',
   reduxAndContextApi: 'Redux y Context API',
   reduxAndContextApiTKey:
     'Gestión centralizada y predecible del estado global. Manejo de flujos de datos asíncronos complejos, implementación de reducers, middlewares, selectores memoizados y proveedores de contexto para evitar el prop drilling.',
@@ -289,7 +294,6 @@ export const es = {
   shellScriptTKey:
     'Automatización de tareas de servidor y pipelines de despliegue. Creación de scripts Bash eficientes para la gestión de procesos, manipulación de archivos y monitorización de sistemas en entornos Unix/Linux.',
   skillsTitle: 'Habilidades',
-  blogTitle: 'Blog',
   smarty: 'Smarty',
   smartyTKey:
     'Experiencia consolidada en la gestión e implementación de este motor de plantillas en proyectos legacy, facilitando la interpolación segura de datos y la organización de la capa visual en arquitecturas PHP tradicionales.',
@@ -348,5 +352,4 @@ export const es = {
   ximdexDescription:
     '<p>Full Stack Developer y Técnico de Soporte enfocado en la construcción y evolución de <strong>Ximdex</strong>, un CMS semántico basado en <strong>XML</strong> orientado a la gestión avanzada de contenidos estructurados y la accesibilidad web (<strong>WCAG 2.0</strong>).</p><p>Desarrollo de módulos troncales de la plataforma como <strong>XFIND</strong>, <strong>XOWL</strong>, <strong>XLYRE</strong> y <strong>XRANK</strong>, así como la implementación de portales para entidades como la <strong>Agencia Española de Protección de Datos (AEPD)</strong>, la plataforma <strong>BRAE</strong> y el sitio corporativo de <strong>Open Ximdex Evolution</strong>.</p><p>Desarrollo fullstack integral con <strong>PHP</strong>, <strong>JavaScript</strong>, <strong>AngularJS</strong>, <strong>Apache Solr</strong> y <strong>Elasticsearch</strong>, junto con despliegues en producción, testing, documentación de proyectos y soporte técnico directo a clientes para la resolución ágil de incidencias.</p>',
   ximdexPosition: 'Fullstack Developer y Soporte Técnico',
-  readingTime: 'Tiempo de lectura',
 } as const satisfies Record<keyof typeof en, string | number>;

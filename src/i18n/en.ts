@@ -78,6 +78,9 @@ export const en = {
     '<p>Software architect with <strong>over 15 years of experience</strong> specializing in high-concurrency, scalable web applications, UI component systems, and the integration of agentic workflows and AI, backed by a cross-functional background in full-stack development, databases, and systems that enables an end-to-end view of infrastructure and product.</p><p>Focused on maximizing software quality (Clean Code, automated testing, technical debt control) and leading teams, translating business goals into solid, sustainable architectural standards.</p>',
   design: 'Design',
   devopsAndSystems: 'DevOps & Systems',
+  discDominance: 'D (Dominance)',
+  discProfile: 'DISC Profile',
+  discTraits: 'Results | Decisions | Performance | Challenges',
   docker: 'Docker',
   dockerTKey:
     'Agile deployment via service containerization, basic orchestration with Docker Compose, custom image creation, and environment isolation to standardize workflows from development to production.',
@@ -262,6 +265,7 @@ export const en = {
   react: 'React',
   reactTKey:
     'Solid expertise in building functional components, lifecycle and state management using hooks (useState, useEffect, useMemo, useCallback), conditional rendering, performance optimization, and reusable UI architectures.',
+  readingTime: 'Reading time',
   reduxAndContextApi: 'Redux & Context API',
   reduxAndContextApiTKey:
     'Centralized and predictable global state management. Handling of complex asynchronous data flows, implementation of reducers, middlewares, memoized selectors, and context providers to avoid prop drilling.',
@@ -346,5 +350,4 @@ export const en = {
   ximdexDescription:
     '<p>Full Stack Developer and Technical Support Specialist focused on the construction and evolution of <strong>Ximdex</strong>, an <strong>XML</strong>-based semantic CMS designed for advanced structured content management and web accessibility (<strong>WCAG 2.0</strong>).</p><p>Developed core platform modules—including <strong>XFIND</strong>, <strong>XOWL</strong>, <strong>XLYRE</strong>, and <strong>XRANK</strong>—and built web portals for organizations such as the <strong>Spanish Data Protection Agency (AEPD)</strong>, the <strong>BRAE</strong> platform, and the <strong>Open Ximdex Evolution</strong> corporate site.</p><p>Handled end-to-end fullstack development with <strong>PHP</strong>, <strong>JavaScript</strong>, <strong>AngularJS</strong>, <strong>Apache Solr</strong>, and <strong>Elasticsearch</strong>, alongside production deployments, testing, project documentation, and direct client technical support for agile incident resolution.</p>',
   ximdexPosition: 'Fullstack Developer and Technical Support',
-  readingTime: 'Reading time',
 } as const;
