@@ -187,8 +187,6 @@ export const en = {
     'Advanced ability in exploiting the HTML5 Canvas API to build high-performance interactive graphics and animations. Direct work on node hierarchies, overlapping layers, user events, and vector drawing.',
   lang: 'en',
   languages: 'Languages',
-  languagesEnglish: 'English (B2+)',
-  languagesSpanish: 'Spanish (native)',
   lean: 'Lean',
   leanTKey:
     'Application of Lean software development principles. Focus on eliminating waste, optimizing workflows, rapid iteration, and delivering continuous value to the end user.',
@@ -298,7 +296,6 @@ export const en = {
   softwareArchitecture: 'Software Architecture',
   softwareArchitectureTKey:
     'Design of scalable and maintainable software systems. Definition of structural guidelines, technology stack selection, and integration patterns to support critical business requirements.',
-  spanish: 'Spanish',
   spanishTKey:
     'Native proficiency, encompassing complete mastery of the language for both professional technical discourse and everyday communication.',
   sql: 'SQL',

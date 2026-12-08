@@ -3,7 +3,6 @@
  */
 export const Language = {
   English: 'english',
-  Spanish: 'spanish',
 };
 
 export const Frontend = {

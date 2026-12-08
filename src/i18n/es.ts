@@ -189,8 +189,6 @@ export const es = {
     'Capacidad avanzada en la explotación de la API de Canvas HTML5 para construir gráficos y animaciones interactivas de alto rendimiento. Trabajo directo sobre jerarquías de nodos, capas superpuestas, eventos de usuario y dibujado vectorial.',
   lang: 'es',
   languages: 'Idiomas',
-  languagesEnglish: 'Inglés (B2+)',
-  languagesSpanish: 'Español (nativo)',
   lean: 'Lean',
   leanTKey:
     'Aplicación de principios Lean de desarrollo de software. Enfoque en la eliminación de desperdicios, optimización de flujos de trabajo, iteración rápida y entrega de valor continuo al usuario final.',
@@ -300,7 +298,6 @@ export const es = {
   softwareArchitecture: 'Arquitectura del software',
   softwareArchitectureTKey:
     'Diseño de sistemas de software escalables y mantenibles. Definición de directrices estructurales, selección de stack tecnológico y patrones de integración para soportar requisitos de negocio críticos.',
-  spanish: 'Español',
   spanishTKey:
     'Competencia nativa, abarcando el dominio completo del idioma tanto para el discurso técnico profesional como para la comunicación cotidiana.',
   sql: 'SQL',
