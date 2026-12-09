@@ -215,8 +215,7 @@ export const experiences = [
     name: 'BeTIX',
     date: 'betixDate',
     city: 'barcelona',
-    companyLink:
-      'https://www.linkedin.com/company/expertus-technology-software/',
+    companyLink: '',
     position: 'betixPosition',
     description: 'betixDescription',
     skills: [
@@ -484,7 +483,7 @@ export const experiences = [
     name: 'Freelance',
     date: 'freelanceDate',
     city: 'sevilla',
-    companyLink: 'https://iaic.us.es/',
+    companyLink: '',
     position: 'freelancePosition',
     description: 'freelanceDescription',
     skills: [
@@ -516,6 +515,7 @@ export const experiences = [
     name: 'Gaesa',
     date: 'gaesaDate',
     city: 'sevilla',
+    companyLink: '',
     position: 'gaesaPosition',
     description: 'gaesaDescription',
     skills: [

@@ -6,7 +6,7 @@
 
 .blog-background {
   position: absolute;
-  top: $spacer * 5;
+  top: 50%;
   left: 50%;
   transform: translateX(-50%);
   height: 100%;
@@ -40,6 +40,7 @@
   a {
     display: block;
     color: $body-color;
+    text-decoration: none;
 
     &:hover,
     &:focus-visible {

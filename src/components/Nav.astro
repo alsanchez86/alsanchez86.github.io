@@ -15,6 +15,8 @@ const cleanPath = getCleanPath(Astro.url.pathname);
 const altLocale = locale === Locale.Es ? Locale.En : Locale.Es;
 const navAnchors: NavAnchorItem[] = [
   { id: 'about', labelKey: 'menuAbout' },
+  { id: 'adwards', labelKey: 'menuAdwards' },
+  // { id: 'certifications', labelKey: 'menuCertifications' },
   { id: 'skills', labelKey: 'menuSkills' },
   { id: 'experience', labelKey: 'menuExperience' },
   { id: 'education', labelKey: 'menuEducation' },
@@ -24,9 +26,9 @@ const navAnchors: NavAnchorItem[] = [
 
 <nav id="main-nav" class="main-nav navbar navbar-expand">
   <div class="container container-narrow">
-    <div class="main-nav-content" id="nav-content">
+    <div id="nav-content" class="main-nav-content">
       <ul class="navbar-nav nav-links">
-        <!-- <li class="nav-item">
+        <!-- <li class="nav-item nav-item-important">
           <Link class="nav-link" href={getRelativeLocaleUrl(locale, '/blog')}>
             {getTranslation(t, 'menuBlog')}
           </Link>

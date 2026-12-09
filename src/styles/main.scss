@@ -48,16 +48,17 @@
 
 // Components
 @import 'components/social';
-@import 'components/loader';
 @import 'components/nav';
 @import 'components/footer';
 
 // Sections
 @import 'sections/about';
+@import 'sections/contact';
+@import 'sections/blog';
+@import 'sections/not_found';
 @import 'sections/experience';
 @import 'sections/education';
-@import 'sections/contact';
 @import 'sections/skill';
-@import 'sections/blog';
 @import 'sections/post';
-@import 'sections/not_found';
+@import 'sections/adward';
+@import 'sections/certification';

@@ -18,7 +18,7 @@
 
 .progress-item {
   position: relative;
-  margin-bottom: $spacer * 0.5;
+  margin-bottom: $spacer * 0.45;
   overflow: hidden;
   font-size: $font-size-xs;
   color: $gray-700;
@@ -104,18 +104,6 @@
 @include media-breakpoint-up(md) {
   .skills-grid {
     column-count: 2;
-  }
-
-  .experience-item {
-    margin-bottom: 4rem;
-
-    .skill-item-batch {
-      margin-bottom: 1rem;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
   }
 
   .progress-item-animated-completed {

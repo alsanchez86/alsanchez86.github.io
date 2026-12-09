@@ -10,7 +10,7 @@ const { education } = Astro.props;
 const { t } = Astro.locals;
 ---
 
-<article class="education-item">
+<article class="education-item spacer-2">
   <small>{education.date}</small>
 
   <header>
@@ -19,5 +19,7 @@ const { t } = Astro.locals;
 
   <h4 class="text-compacted">{getTranslation(t, education.location)}</h4>
 
-  <p>{getTranslation(t, education.city)}</p>
+  <p>
+    <small>{getTranslation(t, education.city)}</small>
+  </p>
 </article>

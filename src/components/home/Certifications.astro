@@ -1,0 +1,21 @@
+---
+import { certifications } from '@data/certification';
+import { getTranslation } from '@i18n/utils';
+import Certification from '@components/home/Certification.astro';
+
+export { getStaticPaths } from '@i18n/utils';
+
+const { t } = Astro.locals;
+---
+
+<section id="certifications" class="section-wrapper">
+  <div class="container container-narrow">
+    <header>
+      <h2 class="section-title">{getTranslation(t, 'certificationsTitle')}</h2>
+    </header>
+
+    {certifications.map((certification) => (
+      <Certification certification={certification} />
+    ))}
+  </div>
+</section>

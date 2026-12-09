@@ -7,6 +7,8 @@ import Skills from '@/components/home/Skills.astro';
 import Experiences from '@/components/home/Experiences.astro';
 import Educations from '@/components/home/Educations.astro';
 import Contact from '@/components/home/Contact.astro';
+import Adwards from '@/components/home/Adwards.astro';
+// import Certifications from '@/components/home/Certifications.astro';
 
 export { getStaticPaths } from '@i18n/utils';
 
@@ -20,14 +22,22 @@ const { t } = Astro.locals;
   <About />
   <Divider variant={1} />
 
-  <Skills />
+  <Adwards />
   <Divider variant={2} />
 
-  <Experiences />
+  <!--
+  <Certifications />
   <Divider variant={3} />
+  -->
+
+  <Skills />
+  <Divider variant={4} />
+
+  <Experiences />
+  <Divider variant={5} />
 
   <Educations />
-  <Divider variant={4} />
+  <Divider variant={6} />
 
   <Contact />
 </BaseLayout>

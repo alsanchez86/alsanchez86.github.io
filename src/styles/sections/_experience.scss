@@ -1,13 +1,19 @@
 .experience-item {
-  margin-bottom: $spacer * 5.5;
+  margin-bottom: $spacer * 5;
 
   &:last-child {
-    padding-bottom: 0px;
     margin-bottom: 0;
+    padding-bottom: 0;
   }
 
   .experience-item-header {
     margin-bottom: $spacer * 1.75;
+
+    h3 {
+      a {
+        text-decoration: none;
+      }
+    }
 
     h4 {
       margin-bottom: $spacer * 0.25;
@@ -27,6 +33,6 @@
 
 @include media-breakpoint-down(sm) {
   .experience-item {
-    margin-bottom: 4rem;
+    margin-bottom: $spacer * 4;
   }
 }
