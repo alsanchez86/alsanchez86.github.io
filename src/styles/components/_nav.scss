@@ -8,17 +8,27 @@
   z-index: 99999;
   background-color: rgba($body-bg, 0.7);
 
+  .navbar-nav {
+    align-items: center;
+  }
+
   .nav-item {
-    margin: 0 calc($spacer / 2);
+    margin: 0 ($spacer * 0.5);
+  }
+
+  .nav-link.btn.btn-primary {
+    padding: ($spacer * 0.5) ($spacer * 0.75);
+    background-color: $primary;
+    color: $white;
   }
 }
 
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(md) {
   .main-nav {
-    width: 100vw;
     padding: 0;
 
-    &.navbar-expand {
+    &.navbar-expand,
+    &.navbar-expand-md {
       .container {
         flex-direction: column;
       }
@@ -66,7 +76,8 @@
     &.is-open {
       height: 100dvh;
 
-      &.navbar-expand {
+      &.navbar-expand,
+      &.navbar-expand-md {
         .container {
           height: 100%;
         }

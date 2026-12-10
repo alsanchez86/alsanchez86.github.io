@@ -32,8 +32,8 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
               aria-hidden="true"
             />
 
-            <div class="form-group">
-              <label for="contact-form-name">
+            <div class="mb-3">
+              <label for="contact-form-name" class="form-label">
                 {getTranslation(t, 'contactFormName')}
                 &nbsp;
                 <small class="text-muted">
@@ -46,14 +46,15 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
                 type="text"
                 class="form-control"
                 name="name"
+                autocomplete="name"
                 maxlength="100"
                 placeholder={getTranslation(t, 'contactFormNamePlaceholder')}
                 required
               />
             </div>
 
-            <div class="form-group">
-              <label for="contact-form-email">
+            <div class="mb-3">
+              <label for="contact-form-email" class="form-label">
                 {getTranslation(t, 'contactFormEmail')}
                 &nbsp;
                 <small class="text-muted">
@@ -66,14 +67,15 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
                 type="email"
                 class="form-control"
                 name="email"
+                autocomplete="email"
                 maxlength="254"
                 placeholder={getTranslation(t, 'contactFormEmailPlaceholder')}
                 required
               />
             </div>
 
-            <div class="form-group">
-              <label for="contact-form-message">
+            <div class="mb-3">
+              <label for="contact-form-message" class="form-label">
                 {getTranslation(t, 'contactFormMessage')}
                 &nbsp;
                 <small class="text-muted">
@@ -92,7 +94,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
               ></textarea>
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
               <div class="d-flex justify-content-end">
                 <button
                   id="contact-form-submit-btn"
@@ -107,59 +109,22 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 
             <div
               id="contact-form-status-success"
-              class="d-none alert alert-success alert-dismissible"
+              class="d-none alert alert-success"
               role="alert"
               aria-live="polite"
             >
               {getTranslation(t, 'contactFormSuccess')}
-
-              <button
-                id="contact-form-status-error-success-close"
-                type="button"
-                class="btn btn-text close"
-                aria-label="Close"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="main-nav-toggle-button-close bi bi-x-square"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-                  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-                </svg>
-              </button>
             </div>
 
             <div
               id="contact-form-status-error"
-              class="d-none alert alert-danger alert-dismissible"
+              class="d-none alert alert-danger"
               role="alert"
               aria-live="polite"
             >
               {getTranslation(t, 'contactFormError')}
               &nbsp;
               <span id="contact-form-fallback-email"></span>
-              <button
-                id="contact-form-status-error-btn-close"
-                type="button"
-                class="btn-text close"
-                aria-label="Close"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  fill="currentColor"
-                  class="main-nav-toggle-button-close bi bi-x-square"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z" />
-                  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-                </svg>
-              </button>
             </div>
           </form>
         </div>
@@ -192,7 +157,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   }
 
   /**
-   * Binds validation, anti-spam checks, alert dismissal, and async submission
+   * Binds validation, anti-spam checks, and async submission
    * handlers to the contact form.
    *
    * @param form The contact form element to configure.
@@ -218,18 +183,9 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
     const statusError = document.getElementById(
       'contact-form-status-error',
     ) as HTMLDivElement;
-    const statusErrorBtnClose = document.getElementById(
-      'contact-form-status-error-btn-close',
-    ) as HTMLButtonElement;
-    const statusSuccessBtnClose = document.getElementById(
-      'contact-form-status-error-success-close',
-    ) as HTMLButtonElement;
     const fallbackEmailContainer = document.getElementById(
       'contact-form-fallback-email',
     ) as HTMLSpanElement;
-
-    statusErrorBtnClose?.addEventListener('click', clearStatus);
-    statusSuccessBtnClose?.addEventListener('click', clearStatus);
 
     [nameInput, emailInput, messageInput].forEach((field) => {
       const handleFieldUpdate = () => {
@@ -253,6 +209,8 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
         await submitContactForm(formData);
       }
     });
+
+    validateForm();
 
     /**
      * Sends the form payload to Web3Forms and updates the UI according to the response.

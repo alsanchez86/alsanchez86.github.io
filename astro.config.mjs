@@ -26,17 +26,17 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Geist',
+      name: 'Geist Mono',
       cssVariable: '--font-geist',
       weights: [200, 300, 400, 500, 600, 700],
       styles: ['normal'],
-      fallbacks: ['sans-serif'],
+      fallbacks: ['monospace'],
     },
     {
       provider: fontProviders.google(),
       name: 'Newsreader',
       cssVariable: '--font-newsreader',
-      weights: [400],
+      weights: [300, 400],
       styles: ['normal', 'italic'],
       fallbacks: ['serif'],
     },
@@ -44,7 +44,6 @@ export default defineConfig({
   vite: {
     css: {
       preprocessorOptions: {
-        // TODO: Remove this when finally migrate to Bootstrap 5
         scss: {
           quietDeps: true,
           silenceDeprecations: [

@@ -17,12 +17,12 @@
   pointer-events: none;
   user-select: none;
   z-index: -1;
-  mask-image: radial-gradient(
+  -webkit-mask-image: radial-gradient(
     ellipse 75% 65% at 50% 50%,
     #000 25%,
     transparent 100%
   );
-  -webkit-mask-image: radial-gradient(
+  mask-image: radial-gradient(
     ellipse 75% 65% at 50% 50%,
     #000 25%,
     transparent 100%
@@ -45,11 +45,7 @@
     &:hover,
     &:focus-visible {
       .post-title {
-        color: theme-color('primary');
-
-        .bi-arrow-right-short {
-          transform: translateX(0.25rem);
-        }
+        color: $primary;
       }
     }
   }

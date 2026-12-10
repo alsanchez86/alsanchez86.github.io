@@ -24,10 +24,10 @@ const navAnchors: NavAnchorItem[] = [
 ];
 ---
 
-<nav id="main-nav" class="main-nav navbar navbar-expand">
+<nav id="main-nav" class="main-nav navbar navbar-expand-md">
   <div class="container container-narrow">
     <div id="nav-content" class="main-nav-content">
-      <ul class="navbar-nav nav-links">
+      <ul class="navbar-nav nav-links align-items-center">
         <li class="nav-item">
           <Link
             class="nav-link btn btn-primary"
@@ -69,10 +69,12 @@ const navAnchors: NavAnchorItem[] = [
           class="btn btn-link"
           type="button"
           aria-label="Menu"
+          aria-controls="nav-content"
           aria-expanded="false"
         >
           <svg
             class="main-nav-toggle-button-open"
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
@@ -84,6 +86,7 @@ const navAnchors: NavAnchorItem[] = [
 
           <svg
             class="main-nav-toggle-button-close"
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
@@ -100,52 +103,59 @@ const navAnchors: NavAnchorItem[] = [
 </nav>
 
 <script>
-  const mainNav = document.getElementById('main-nav') as HTMLElement;
-  const menuToggleButton = document.getElementById(
-    'main-nav-toggle-button',
-  ) as HTMLElement;
-  const navLinks = document.querySelectorAll('#main-nav .nav-link');
-  const noScrollClass = 'no-scroll';
-  const isOpenClass = 'is-open';
-
-  nav();
-  document.addEventListener('astro:page-load', nav);
+  const NO_SCROLL_CLASS = 'no-scroll';
+  const IS_OPEN_CLASS = 'is-open';
 
   /**
-   * Toggles the visibility of the mobile navigation menu.
-   *
-   * @param event Interaction event triggered by the menu button.
+   * Closes the mobile navigation menu, re-enables `body` scrolling,
+   * and updates the toggle button's accessibility state.
    */
-  function toggle(event: Event) {
-    event.stopPropagation();
+  function closeNav(): void {
+    const mainNav = document.getElementById('main-nav');
+    const menuToggleButton = document.getElementById('main-nav-toggle-button');
 
-    const isOpen = mainNav.classList.toggle(isOpenClass);
-
-    document.body.classList.toggle(noScrollClass, isOpen);
-    menuToggleButton.setAttribute('aria-expanded', String(isOpen));
+    mainNav?.classList.remove(IS_OPEN_CLASS);
+    document.body.classList.remove(NO_SCROLL_CLASS);
+    menuToggleButton?.setAttribute('aria-expanded', 'false');
   }
 
   /**
-   * Closes the mobile navigation menu, re-enables `body` scrolling, and updates the toggle button's accessibility state.
+   * Closes the mobile navigation menu when the `Escape` key is pressed.
    */
-  function close() {
-    mainNav.classList.remove(isOpenClass);
-    document.body.classList.remove(noScrollClass);
-    menuToggleButton.setAttribute('aria-expanded', 'false');
+  function handleKeydown(event: KeyboardEvent): void {
+    const mainNav = document.getElementById('main-nav');
+
+    if (event.key === 'Escape' && mainNav?.classList.contains(IS_OPEN_CLASS)) {
+      closeNav();
+    }
   }
 
   /**
-   * Registers the event listeners required to control the mobile menu (toggle button click, navigation link clicks, and closing via the `Escape` key).
+   * Initializes mobile navigation listeners once per rendered nav element.
    */
-  function nav() {
-    menuToggleButton.addEventListener('click', toggle);
-    navLinks.forEach((link) => {
-      link.addEventListener('click', close);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && mainNav.classList.contains(isOpenClass)) {
-        close();
-      }
-    });
+  function initNav(): void {
+    const mainNav = document.getElementById('main-nav');
+    const menuToggleButton = document.getElementById('main-nav-toggle-button');
+
+    if (mainNav && menuToggleButton && mainNav.dataset.initialized !== 'true') {
+      mainNav.dataset.initialized = 'true';
+      menuToggleButton.addEventListener('click', (event: Event) => {
+        event.stopPropagation();
+
+        const isOpen = mainNav.classList.toggle(IS_OPEN_CLASS);
+
+        document.body.classList.toggle(NO_SCROLL_CLASS, isOpen);
+        menuToggleButton.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mainNav.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', closeNav);
+      });
+    }
   }
+
+  initNav();
+  document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('astro:page-load', initNav);
+  document.addEventListener('astro:before-swap', closeNav);
 </script>

@@ -1,9 +1,9 @@
 ::selection {
-  background-color: theme-color('secondary');
+  background-color: $secondary;
 }
 
 ::-moz-selection {
-  background-color: theme-color('secondary');
+  background-color: $secondary;
 }
 
 html,
@@ -22,7 +22,8 @@ body {
   min-height: 100dvh;
 }
 
-label {
+label,
+.text-compacted {
   margin-bottom: $spacer * 0.4;
 
   font-family: $font-family-base;
@@ -91,19 +92,8 @@ svg {
   transition: $transition-base;
 }
 
-.text-compacted {
-  margin-bottom: $spacer * 0.4;
-
-  font-family: $font-family-base;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  font-style: inherit;
-  text-transform: uppercase;
-  color: $body-color;
-}
-
 .container-narrow {
-  @media (min-width: 992px) {
+  @include media-breakpoint-up(lg) {
     max-width: $container-narrow-width;
   }
 }
@@ -119,17 +109,14 @@ h2.section-title {
   margin-bottom: $spacer * 1.15;
 
   svg {
-    transform: scale(85%);
+    transform: scale(0.85);
   }
-}
-
-.overflow-hidden {
-  overflow: hidden;
 }
 
 .no-scroll {
   overflow: hidden;
   height: 100vh;
+  height: 100dvh;
   touch-action: none;
 }
 
@@ -163,24 +150,6 @@ h2.section-title {
   }
 }
 
-.sr-only {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  position: absolute !important;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  /* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
-  clip: rect(1px 1px 1px 1px);
-  /* maybe deprecated but we need to support legacy browsers */
-  clip: rect(1px, 1px, 1px, 1px);
-  /* modern browsers, clip-path works inwards from each corner */
-  clip-path: inset(50%);
-  /* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
-  white-space: nowrap;
-}
-
 .main-wrapper {
   position: relative;
   display: flex;
@@ -192,7 +161,7 @@ h2.section-title {
 .skill-item-batch {
   display: flex;
   flex-wrap: wrap;
-  gap: $spacer / 4;
+  gap: $spacer * 0.25;
   margin-bottom: 2rem;
 
   &:last-child {
@@ -201,29 +170,13 @@ h2.section-title {
 }
 
 @include media-breakpoint-down(lg) {
-  // noop
-}
-
-@include media-breakpoint-down(md) {
-  .main-wrapper {
-    padding-top: $spacer * 5;
-  }
-
   h2.section-title {
     margin-bottom: $spacer * 0.5;
   }
 }
 
-@include media-breakpoint-down(sm) {
+@include media-breakpoint-down(md) {
   .skill-item-batch {
     margin-bottom: 1rem;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
   }
-}
-
-@include media-breakpoint-down(xs) {
-  // noop
 }

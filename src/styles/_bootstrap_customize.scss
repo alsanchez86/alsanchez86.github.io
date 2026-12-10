@@ -1,5 +1,6 @@
 button,
 .btn {
+  font-size: $font-size-xs;
   text-decoration: none;
   text-transform: uppercase;
 
@@ -20,8 +21,11 @@ button,
   background-size: 10px 10px;
   transition: $transition-base;
 
-  &[disabled] {
+  &[disabled],
+  &:disabled,
+  &.disabled {
     background-color: $gray-600;
+    border-color: $gray-600;
   }
 }
 
@@ -30,37 +34,33 @@ button,
   background-color: $gray-300;
   cursor: pointer;
 
-  &:hover {
-    color: theme-color('primary');
-    background-color: theme-color('secondary');
+  &:hover,
+  &:focus-visible {
+    color: $primary;
+    background-color: $secondary;
   }
 }
 
 .alert {
   &.alert-danger {
     a {
-      color: theme-color('danger');
+      color: $danger;
     }
   }
 
   &.alert-success {
     a {
-      color: theme-color('success');
+      color: $success;
     }
   }
 }
 
 .popover {
-  background-color: $body-bg;
+  --bs-popover-bg: #{$body-bg};
+  --bs-popover-border-color: transparent;
+  --bs-popover-header-bg: var(--bs-popover-bg);
   box-shadow: $box-shadow;
   border: 0;
-
-  // &.popover-primary {
-  //   .popover-header,
-  //   .popover-body {
-  //     color: theme-color('primary');
-  //   }
-  // }
 
   .popover-header {
     padding-bottom: 0;
@@ -72,12 +72,6 @@ button,
     text-transform: uppercase;
     border: 0;
   }
-
-  .arrow {
-    &::before {
-      border-color: transparent;
-    }
-  }
 }
 
 .nav-link {
@@ -88,7 +82,7 @@ button,
   line-height: 1;
 }
 
-@include media-breakpoint-down(md) {
+@include media-breakpoint-down(lg) {
   body {
     font-size: $font-size-base * 0.9;
   }

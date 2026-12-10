@@ -15,15 +15,14 @@ const popoverContent = description ? getTranslation(t, description) : undefined;
 const popoverAttrs: HTMLAttributes<'span'> = popoverContent
   ? {
       tabindex: 0,
-      'aria-expanded': false,
-      'data-toggle': 'popover',
-      'data-placement': 'top',
-      'data-content': popoverContent,
-      'data-trigger': 'hover focus',
+      'data-bs-toggle': 'popover',
+      'data-bs-placement': 'top',
+      'data-bs-title': skillName,
+      'data-bs-content': popoverContent,
     }
   : {};
 ---
 
-<span class="badge" title={skillName} {...popoverAttrs}>
+<span class="badge" {...popoverAttrs}>
   {skillName}
 </span>

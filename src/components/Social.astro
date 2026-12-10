@@ -1,17 +1,18 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
+
 interface Props {
   showPopovers?: boolean;
 }
 
 const { t } = Astro.locals;
 const { showPopovers = true } = Astro.props;
-const getPopoverAttrs = (content: string) => {
+const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
   return showPopovers
     ? {
-        'data-toggle': 'popover',
-        'data-content': content,
-        'data-trigger': 'hover focus',
-        'data-placement': 'top',
+        'data-bs-toggle': 'popover',
+        'data-bs-content': content,
+        'data-bs-placement': 'top',
       }
     : {};
 };
@@ -27,6 +28,7 @@ const getPopoverAttrs = (content: string) => {
       {...getPopoverAttrs(t('downloadCv'))}
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
@@ -50,6 +52,7 @@ const getPopoverAttrs = (content: string) => {
       {...getPopoverAttrs('Linkedin')}
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
@@ -70,6 +73,7 @@ const getPopoverAttrs = (content: string) => {
       {...getPopoverAttrs('sanchezpizarro86@gmail.com')}
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
@@ -92,6 +96,7 @@ const getPopoverAttrs = (content: string) => {
       {...getPopoverAttrs('alsanchez86')}
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
@@ -114,6 +119,7 @@ const getPopoverAttrs = (content: string) => {
       {...getPopoverAttrs('@_sanchezpizarro')}
     >
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"

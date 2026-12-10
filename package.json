@@ -2,6 +2,7 @@
   "name": "alsanchez86.github.io",
   "license": "MIT",
   "version": "0.0.1",
+  "private": true,
   "repository": {
     "type": "git",
     "url": "https://github.com/alsanchez86/alsanchez86.github.io.git"
@@ -25,17 +26,15 @@
     "@astrojs/mdx": "^8.1.1",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@popperjs/core": "^2.11.8",
     "astro": "^7.4.2",
-    "bootstrap": "^4.6.2",
-    "jquery": "^3.7.1",
-    "popper.js": "^1.16.1",
+    "bootstrap": "^5.3.9",
     "sharp": "^0.35.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
-    "@types/bootstrap": "^4.6.6",
-    "@types/jquery": "^4.0.1",
+    "@types/bootstrap": "^5.2.11",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
     "globals": "^17.14.0",

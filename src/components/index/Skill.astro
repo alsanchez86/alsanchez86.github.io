@@ -18,7 +18,7 @@ const skillName = getTranslation(t, skill.name);
   ]}
 >
   <div class="progress-header">
-    <span class="progress-icon" set:html={skill.icon} />
+    <span class="progress-icon" aria-hidden="true" set:html={skill.icon} />
 
     <header class="progress-name">{skillName}</header>
   </div>
@@ -28,15 +28,15 @@ const skillName = getTranslation(t, skill.name);
       class="progress-bar"
       role="progressbar"
       tabindex="0"
+      aria-label={skillName}
       aria-valuenow={skill.value}
       aria-valuemin="0"
       aria-valuemax="100"
       style={`width: ${skill.value}%`}
-      title={skillName}
-      data-toggle="popover"
-      data-content={getTranslation(t, skill.description)}
-      data-trigger="hover focus"
-      data-custom-class={skill.isImportant ? 'popover-primary' : undefined}
+      data-bs-toggle="popover"
+      data-bs-title={skillName}
+      data-bs-content={getTranslation(t, skill.description)}
+      data-bs-custom-class={skill.isImportant ? 'popover-primary' : undefined}
     >
       <small class="progress-value">{skill.value}</small>
     </div>

@@ -57,13 +57,13 @@
       font-size: $font-size-xs;
 
       a {
-        color: theme-color('primary');
+        color: $primary;
       }
     }
   }
 }
 
-@include media-breakpoint-down(md) {
+@include media-breakpoint-down(lg) {
   .about-wrapper {
     .name-wrapper {
       text-align: center;
