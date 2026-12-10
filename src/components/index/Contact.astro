@@ -139,9 +139,6 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
   const MAX_EMAIL_LENGTH = 254;
   const MAX_MESSAGE_LENGTH = 2000;
 
-  initForm();
-  document.addEventListener('astro:page-load', initForm);
-
   /**
    * Finds the contact form in the DOM and initializes it once per page load.
    */
@@ -307,4 +304,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
       statusError.classList.add('d-none');
     }
   }
+
+  initForm();
+  document.addEventListener('astro:page-load', initForm);
 </script>

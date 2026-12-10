@@ -20,7 +20,9 @@ const { t } = Astro.locals;
           <h4 class="text-compacted">{getTranslation(t, type)}</h4>
 
           {items
-            .sort((a, b) => b.value - a.value)
+            .toSorted(
+              (firstSkill, secondSkill) => secondSkill.value - firstSkill.value,
+            )
             .map((skill) => (
               <Skill skill={skill} />
             ))}
@@ -31,23 +33,54 @@ const { t } = Astro.locals;
 </section>
 
 <script>
-  animateSkills();
-  document.addEventListener('astro:page-load', animateSkills);
+  /**
+   * Triggers the progress bar CSS animation on an item and marks it as completed once finished.
+   *
+   * @param element - The skill progress element to animate.
+   */
+  const animateItem = (element: Element): void => {
+    element.addEventListener(
+      'animationend',
+      () => element.classList.add('progress-item-animated-completed'),
+      { once: true },
+    );
+    element.classList.add('progress-item-animated');
+  };
 
   /**
-   * Animate skills progress bars.
+   * Observes all skill progress items and animates each one once it enters the viewport.
    */
-  function animateSkills() {
-    const items = document.querySelectorAll<HTMLElement>('.progress-item');
+  const initializeSkills = (): void => {
+    const section = document.getElementById('skills') as HTMLElement;
 
-    items.forEach((item) => {
-      item.classList.add('progress-item-animated');
-    });
+    if (section.dataset.initialized !== 'true') {
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach(({ target }) => {
+              animateItem(target);
+              currentObserver.unobserve(target); // Stop observing once animated
+            });
+        },
+        { threshold: 0.5 },
+      );
 
-    setTimeout(() => {
-      items.forEach((item) => {
-        item.classList.add('progress-item-animated-completed');
-      });
-    }, 1250);
-  }
+      section.dataset.initialized = 'true';
+      // Subscribe every progress item inside the section to the observer
+      section
+        .querySelectorAll('.progress-item')
+        .forEach((item) => observer.observe(item));
+
+      // Disconnect this observer automatically before Astro swaps the page DOM
+      document.addEventListener(
+        'astro:before-swap',
+        () => observer.disconnect(),
+        { once: true },
+      );
+    }
+  };
+
+  initializeSkills();
+  document.addEventListener('astro:page-load', initializeSkills);
 </script>
