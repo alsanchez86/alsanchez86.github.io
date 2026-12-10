@@ -239,6 +239,7 @@ export const en = {
   nodejs: 'Node.js',
   nodejsTKey:
     'Development of event-driven asynchronous backend services, workflow automation scripts (pipelines), and internal 3D rendering tools managing intensive I/O operations.',
+  noPosts: 'No posts yet.',
   npm: 'npm',
   npmTKey:
     'Expert knowledge in dependency tree resolution, private package publishing, lifecycle script execution, security auditing, and efficient management of the JavaScript ecosystem.',

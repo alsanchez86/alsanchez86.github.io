@@ -7,11 +7,4 @@ export interface Certification {
   description: TKey;
 }
 
-export const certifications = [
-  // {
-  //   id: '',
-  //   title: '',
-  //   date: 'cccHackathonDate',
-  //   description: 'cccHackathonDescription',
-  // },
-] satisfies Array<Certification>;
+export const certifications = [] satisfies Array<Certification>;

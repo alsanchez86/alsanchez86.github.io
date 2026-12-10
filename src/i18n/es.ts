@@ -241,6 +241,7 @@ export const es = {
   nodejs: 'Node.js',
   nodejsTKey:
     'Desarrollo de servicios de backend asíncronos orientados a eventos, scripts de automatización de flujos de trabajo (pipelines) y herramientas internas de renderizado 3D gestionando operaciones intensivas de I/O.',
+  noPosts: 'Todavía no hay publicaciones.',
   npm: 'npm',
   npmTKey:
     'Conocimiento experto en la resolución del árbol de dependencias, publicación de paquetes privados, ejecución de scripts de ciclo de vida, auditoría de seguridad y gestión eficiente del ecosistema JavaScript.',

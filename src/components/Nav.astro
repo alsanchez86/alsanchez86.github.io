@@ -28,11 +28,14 @@ const navAnchors: NavAnchorItem[] = [
   <div class="container container-narrow">
     <div id="nav-content" class="main-nav-content">
       <ul class="navbar-nav nav-links">
-        <!-- <li class="nav-item nav-item-important">
-          <Link class="nav-link" href={getRelativeLocaleUrl(locale, '/blog')}>
+        <li class="nav-item">
+          <Link
+            class="nav-link btn btn-primary"
+            href={getRelativeLocaleUrl(locale, '/blog')}
+          >
             {getTranslation(t, 'menuBlog')}
           </Link>
-        </li> -->
+        </li>
 
         {navAnchors.map(({ id, labelKey }) => (
           <li class="nav-item">

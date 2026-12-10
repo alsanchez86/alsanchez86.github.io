@@ -49,41 +49,45 @@ const posts = (
         </h1>
       </header>
 
-      {posts.map((post) => {
-        const slug = post.id.replace(`${locale}/`, '');
-        const postUrl = getRelativeLocaleUrl(locale, `/blog/${slug}`);
+      {posts.length > 0 ? (
+        posts.map((post) => {
+          const slug = post.id.replace(`${locale}/`, '');
+          const postUrl = getRelativeLocaleUrl(locale, `/blog/${slug}`);
 
-        return (
-          <article class="blog-post">
-            <a href={postUrl}>
-              <div class="blog-post-metadata">
-                <small>
-                  <Date date={post.data.date} />
-                </small>
+          return (
+            <article class="blog-post">
+              <a href={postUrl}>
+                <div class="blog-post-metadata">
+                  <small>
+                    <Date date={post.data.date} />
+                  </small>
 
-                <small>
-                  {getTranslation(t, 'readingTime')}: {post.data.readingTime}{' '}
-                  min.
-                </small>
-              </div>
+                  <small>
+                    {getTranslation(t, 'readingTime')}: {post.data.readingTime}{' '}
+                    min.
+                  </small>
+                </div>
 
-              <header>
-                <h2 class="post-title">{post.data.title}</h2>
-              </header>
+                <header>
+                  <h2 class="post-title">{post.data.title}</h2>
+                </header>
 
-              <p>{post.data.description}</p>
-            </a>
+                <p>{post.data.description}</p>
+              </a>
 
-            {post.data.skills?.length > 0 && (
-              <div class="skill-item-batch">
-                {post.data.skills.map((name) => (
-                  <SkillBadge name={name} />
-                ))}
-              </div>
-            )}
-          </article>
-        );
-      })}
+              {post.data.skills?.length > 0 && (
+                <div class="skill-item-batch">
+                  {post.data.skills.map((name) => (
+                    <SkillBadge name={name} />
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })
+      ) : (
+        <p>{getTranslation(t, 'noPosts')}</p>
+      )}
     </div>
   </section>
 </BaseLayout>
