@@ -360,4 +360,6 @@ export const es = {
     'Conocimiento experto del sistema operativo a nivel de administración, configuración de redes, entornos de desarrollo virtualizados (WSL2), soporte técnico y flujos de desarrollo multiplataforma.',
   ximdexDate: 'Octubre 2014 - Marzo 2017',
   ximdexDescription:
-    '<p>Full Stack Developer y Técnico de Soporte enfocado en el desarrollo y evolución de <strong>Ximdex</strong>, un CMS semántico basado en
+    '<p>Full Stack Developer y Técnico de Soporte enfocado en el desarrollo y evolución de <strong>Ximdex</strong>, un CMS semántico basado en XML orientado a la gestión avanzada de contenidos estructurados y la accesibilidad web (WCAG 2.0).</p><p>Desarrollo de módulos troncales de la plataforma como <strong>XFIND</strong>, <strong>XOWL</strong>, <strong>XLYRE</strong> y <strong>XRANK</strong>, así como la implementación de portales para entidades como la <strong>Agencia Española de Protección de Datos (AEPD)</strong>, la plataforma <strong>BRAE</strong> y el sitio corporativo de <strong>Open Ximdex Evolution</strong>.</p><p>Desarrollo fullstack integral con PHP, JavaScript, AngularJS, Apache Solr y Elasticsearch, junto con despliegues en producción, testing, documentación de proyectos y soporte técnico directo a clientes para la resolución ágil de incidencias.</p>',
+  ximdexPosition: 'Full Stack Developer y Soporte Técnico',
+} as const satisfies Record<keyof typeof en, string | number>;
