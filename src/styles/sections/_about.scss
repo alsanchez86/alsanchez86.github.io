@@ -1,6 +1,6 @@
 .about-wrapper {
   .avatar {
-    filter: drop-shadow(0 0 0.75rem $gray-500);
+    filter: drop-shadow(0 0 0.75rem $gray-400);
     transition: filter 2s ease;
   }
 
@@ -63,7 +63,7 @@
   }
 }
 
-@include media-breakpoint-down(lg) {
+@include media-breakpoint-down(md) {
   .about-wrapper {
     .name-wrapper {
       text-align: center;

@@ -98,9 +98,17 @@ svg {
   }
 }
 
+.main-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  padding-top: $spacer * 5;
+}
+
 .section-wrapper {
-  scroll-margin-top: $spacer * 5;
   padding: ($spacer * 1.75) 0;
+  scroll-margin-top: $spacer * 5;
 }
 
 h2.section-title {
@@ -150,14 +158,6 @@ h2.section-title {
   }
 }
 
-.main-wrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1 0 auto;
-  padding-top: $spacer * 5;
-}
-
 .skill-item-batch {
   display: flex;
   flex-wrap: wrap;
@@ -178,5 +178,13 @@ h2.section-title {
 @include media-breakpoint-down(md) {
   .skill-item-batch {
     margin-bottom: 1rem;
+  }
+
+  .main-wrapper {
+    padding-top: $spacer * 3;
+  }
+
+  .section-wrapper {
+    scroll-margin-top: $spacer * 3;
   }
 }
