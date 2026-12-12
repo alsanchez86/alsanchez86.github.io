@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getTranslation } from '@i18n/utils';
+import type { SkillItemModel } from '@models/skill-item';
+
+interface Props {
+  index: number;
+  skillItem: SkillItemModel;
+}
+
+const {
+  index = 0,
+  skillItem: { nameTKey, descriptionTKey },
+} = Astro.props;
+const { t } = Astro.locals;
+const skillName = getTranslation(t, nameTKey);
+const popoverContent = getTranslation(t, descriptionTKey);
+const popoverAttrs: HTMLAttributes<'span'> = popoverContent
+  ? {
+      tabindex: 0,
+      'data-bs-toggle': 'popover',
+      'data-bs-placement': 'top',
+      'data-bs-title': skillName,
+      'data-bs-content': popoverContent,
+    }
+  : {};
+---
+
+<span class="badge" style={{ '--badge-index': index }} {...popoverAttrs}>
+  {skillName}
+</span>

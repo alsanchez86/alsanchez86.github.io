@@ -1,0 +1,19 @@
+---
+import type { SkillItemModel } from '@/models/skill-item';
+import SkillItemBadge from '@components/SkillItemBadge.astro';
+
+interface Props {
+  skillItems: Array<SkillItemModel>;
+  class?: string;
+}
+
+const { skillItems, class: className } = Astro.props;
+---
+
+{skillItems.length > 0 && (
+  <div class:list={['skill-item-batch', className]}>
+    {skillItems.map((skillItem, index) => (
+      <SkillItemBadge skillItem={skillItem} index={index} />
+    ))}
+  </div>
+)}

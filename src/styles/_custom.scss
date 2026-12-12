@@ -158,17 +158,6 @@ h2.section-title {
   }
 }
 
-.skill-item-batch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacer * 0.25;
-  margin-bottom: 2rem;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
 @include media-breakpoint-down(lg) {
   h2.section-title {
     margin-bottom: $spacer * 0.5;
@@ -176,10 +165,6 @@ h2.section-title {
 }
 
 @include media-breakpoint-down(md) {
-  .skill-item-batch {
-    margin-bottom: 1rem;
-  }
-
   .main-wrapper {
     padding-top: $spacer * 3;
   }

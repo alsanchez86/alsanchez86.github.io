@@ -17,6 +17,12 @@ export default defineConfig([
     },
   },
   {
+    files: ['**/*.ts', '**/*.astro'],
+    rules: {
+      '@typescript-eslint/array-type': ['error', { default: 'generic' }],
+    },
+  },
+  {
     ignores: ['dist/', '.astro/', 'node_modules/'],
   },
 ]);

@@ -1,14 +1,14 @@
 ---
 import { getTranslation } from '@/i18n/utils';
-import type { Skill } from '@data/skill';
+import type { SkillItemModel } from '@/models/skill-item';
 
 interface Props {
-  skill: Skill;
+  skill: SkillItemModel;
 }
 
-const { skill } = Astro.props;
 const { t } = Astro.locals;
-const skillName = getTranslation(t, skill.name);
+const { skill } = Astro.props;
+const skillName = getTranslation(t, skill.nameTKey);
 ---
 
 <article
@@ -18,7 +18,9 @@ const skillName = getTranslation(t, skill.name);
   ]}
 >
   <div class="progress-header">
-    <span class="progress-icon" aria-hidden="true" set:html={skill.icon} />
+    {skill.icon && (
+      <span class="progress-icon" aria-hidden="true" set:html={skill.icon} />
+    )}
 
     <header class="progress-name">{skillName}</header>
   </div>
@@ -35,7 +37,7 @@ const skillName = getTranslation(t, skill.name);
       style={`width: ${skill.value}%`}
       data-bs-toggle="popover"
       data-bs-title={skillName}
-      data-bs-content={getTranslation(t, skill.description)}
+      data-bs-content={getTranslation(t, skill.descriptionTKey)}
       data-bs-custom-class={skill.isImportant ? 'popover-primary' : undefined}
     >
       <small class="progress-value">{skill.value}</small>

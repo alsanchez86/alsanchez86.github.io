@@ -1,0 +1,41 @@
+.skill-item-batch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer * 0.25;
+  margin-bottom: 2rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &.is-visible {
+    .badge {
+      opacity: 1;
+    }
+  }
+
+  .badge {
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+    transition-delay: calc(var(--badge-index, 0) * 45ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-item-batch {
+    .badge {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      transition-delay: 0ms;
+    }
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .skill-item-batch {
+    margin-bottom: 1rem;
+  }
+}

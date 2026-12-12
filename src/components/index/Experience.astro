@@ -1,7 +1,8 @@
 ---
-import type { Experience } from '@data/experience';
+import type { Experience } from '@data/index/experience';
 import { getTranslation } from '@/i18n/utils';
-import SkillBadge from '@components/SkillBadge.astro';
+import SkillItemBadgeBatch from '@components/SkillItemBadgeBatch.astro';
+import type { SkillItemModel } from '@/models/skill-item';
 
 interface Props {
   experience: Experience;
@@ -9,6 +10,9 @@ interface Props {
 
 const { experience } = Astro.props;
 const { t } = Astro.locals;
+const skillItems = experience.skillCategories.flatMap<SkillItemModel>(
+  ({ skillItems }) => skillItems,
+);
 ---
 
 <article id={experience.id} class="experience-item">
@@ -53,13 +57,7 @@ const { t } = Astro.locals;
         <Fragment set:html={getTranslation(t, experience.description)} />
       </div>
 
-      <div class="skill-item-batch">
-        {experience.skills.map(({ items }) =>
-          items.map(({ name, description }) => (
-            <SkillBadge name={name} description={description} />
-          )),
-        )}
-      </div>
+      <SkillItemBadgeBatch skillItems={skillItems} />
     </div>
 
     <div class="d-none d-md-block col-md-3"></div>

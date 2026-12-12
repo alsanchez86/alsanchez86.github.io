@@ -1,5 +1,5 @@
 ---
-import { skills } from '@data/skill';
+import { skillCategories } from '@data/index/skill';
 import Skill from '@components/index/Skill.astro';
 import { getTranslation } from '@i18n/utils';
 
@@ -15,13 +15,14 @@ const { t } = Astro.locals;
     </header>
 
     <div class="skills-grid">
-      {skills.map(({ type, items }) => (
+      {skillCategories.map(({ type, skillItems }) => (
         <div class="skills-item">
           <h4 class="text-compacted">{getTranslation(t, type)}</h4>
 
-          {items
+          {skillItems
             .toSorted(
-              (firstSkill, secondSkill) => secondSkill.value - firstSkill.value,
+              (firstSkill, secondSkill) =>
+                (secondSkill.value ?? 0) - (firstSkill.value ?? 0),
             )
             .map((skill) => (
               <Skill skill={skill} />
@@ -51,28 +52,26 @@ const { t } = Astro.locals;
    * Observes all skill progress items and animates each one once it enters the viewport.
    */
   const initializeSkills = (): void => {
-    const section = document.getElementById('skills') as HTMLElement;
+    const section = document.getElementById('skills');
 
-    if (section.dataset.initialized !== 'true') {
+    if (section && section.dataset.initialized !== 'true') {
       const observer = new IntersectionObserver(
         (entries, currentObserver) => {
           entries
             .filter((entry) => entry.isIntersecting)
             .forEach(({ target }) => {
               animateItem(target);
-              currentObserver.unobserve(target); // Stop observing once animated
+              currentObserver.unobserve(target);
             });
         },
         { threshold: 0.5 },
       );
 
       section.dataset.initialized = 'true';
-      // Subscribe every progress item inside the section to the observer
       section
         .querySelectorAll('.progress-item')
         .forEach((item) => observer.observe(item));
 
-      // Disconnect this observer automatically before Astro swaps the page DOM
       document.addEventListener(
         'astro:before-swap',
         () => observer.disconnect(),
@@ -81,6 +80,5 @@ const { t } = Astro.locals;
     }
   };
 
-  initializeSkills();
   document.addEventListener('astro:page-load', initializeSkills);
 </script>

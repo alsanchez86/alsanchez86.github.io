@@ -4,7 +4,8 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Date from '@components/Date.astro';
 import { getTranslation } from '@i18n/utils';
-import SkillBadge from '@components/SkillBadge.astro';
+import SkillItemBadgeBatch from '@components/SkillItemBadgeBatch.astro';
+import { SkillItemModel } from '@/models/skill-item';
 import svgAnimated from '@assets/svg-animated.svg';
 import { Image } from 'astro:assets';
 
@@ -75,12 +76,12 @@ const posts = (
                 <p>{post.data.description}</p>
               </a>
 
-              {post.data.skills?.length > 0 && (
-                <div class="skill-item-batch">
-                  {post.data.skills.map((name) => (
-                    <SkillBadge name={name} />
-                  ))}
-                </div>
+              {post.data.skills && (
+                <SkillItemBadgeBatch
+                  skillItems={post.data.skills.map(
+                    (skill) => new SkillItemModel({ name: skill }),
+                  )}
+                />
               )}
             </article>
           );
