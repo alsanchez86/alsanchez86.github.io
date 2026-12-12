@@ -6,26 +6,34 @@ import type { SkillItemModel } from '@models/skill-item';
 interface Props {
   index: number;
   skillItem: SkillItemModel;
+  hasPopover?: boolean;
 }
 
 const {
   index = 0,
   skillItem: { nameTKey, descriptionTKey },
+  hasPopover = false,
 } = Astro.props;
 const { t } = Astro.locals;
 const skillName = getTranslation(t, nameTKey);
-const popoverContent = getTranslation(t, descriptionTKey);
-const popoverAttrs: HTMLAttributes<'span'> = popoverContent
-  ? {
-      tabindex: 0,
-      'data-bs-toggle': 'popover',
-      'data-bs-placement': 'top',
-      'data-bs-title': skillName,
-      'data-bs-content': popoverContent,
-    }
-  : {};
+const popoverContent = hasPopover ? getTranslation(t, descriptionTKey) : '';
+const popoverAttrs: HTMLAttributes<'span'> =
+  hasPopover && popoverContent
+    ? {
+        tabindex: 0,
+        'data-bs-toggle': 'popover',
+        'data-bs-placement': 'top',
+        'data-bs-title': skillName,
+        'data-bs-content': popoverContent,
+      }
+    : {};
 ---
 
-<span class="badge" style={{ '--badge-index': index }} {...popoverAttrs}>
+<span
+  class="badge"
+  style={{ '--badge-index': index }}
+  data-has-popover={hasPopover && popoverContent ? '' : undefined}
+  {...popoverAttrs}
+>
   {skillName}
 </span>

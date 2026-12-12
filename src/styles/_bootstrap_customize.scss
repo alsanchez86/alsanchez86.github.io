@@ -32,12 +32,21 @@ button,
 .badge {
   color: $body-color;
   background-color: $gray-300;
-  cursor: pointer;
 
-  &:hover,
-  &:focus-visible {
-    color: $primary;
-    background-color: $secondary;
+  &[data-has-popover] {
+    cursor: pointer;
+
+    &:focus-visible {
+      color: $primary;
+      background-color: $secondary;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: $primary;
+        background-color: $secondary;
+      }
+    }
   }
 }
 
