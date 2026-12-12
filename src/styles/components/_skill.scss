@@ -17,8 +17,8 @@
   .badge {
     opacity: 0;
     transition:
-      opacity 0.25s ease,
-      transform 0.25s ease;
+      opacity 0.1s ease,
+      transform 0.1s ease;
     transition-delay: calc(var(--badge-index, 0) * 45ms);
   }
 }
