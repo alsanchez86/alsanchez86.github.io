@@ -26,6 +26,7 @@
 @include media-breakpoint-down(md) {
   .main-nav {
     padding: 0;
+    transition: background-color 0.25s ease;
 
     &.navbar-expand,
     &.navbar-expand-md {
@@ -96,7 +97,16 @@
       .main-nav-content {
         display: flex;
         flex: 1 1 auto;
+        animation: fadeIn 0.25s ease forwards;
       }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @include media-breakpoint-down(md) {
+    .main-nav.is-open .main-nav-content {
+      animation: none;
     }
   }
 }

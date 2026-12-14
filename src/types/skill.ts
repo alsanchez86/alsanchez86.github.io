@@ -1,10 +1,10 @@
-import type { Skill, SkillKey } from '@/constants/skill';
+import type { SkillCategoryValue, SkillsByCategory } from '@/constants/skill';
 
 /**
- * Extracts skill values for a specific category or all categories:
- * - SkillsOf<'testing'> -> 'qunit' | 'msw' | 'jest' | 'jasmine' | 'mocha'
- * - SkillsOf -> all skills
+ * Extracts the union of valid skill values belonging to a specific skill category.
+ *
+ * @template C - The skill category value to resolve skills for.
  */
-export type SkillsOf<C extends SkillKey = SkillKey> = {
-  [K in C]: ValuesFromConst<Skill[K]>;
-}[C];
+export type SkillsOf<C extends SkillCategoryValue> = ValuesFromConst<
+  SkillsByCategory[C]
+>;

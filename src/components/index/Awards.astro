@@ -1,0 +1,21 @@
+---
+import { awards } from '@data/index/award';
+import { getTranslation } from '@utils/i18n';
+import Award from '@components/index/Award.astro';
+
+export { getStaticPaths } from '@utils/i18n';
+
+const { t } = Astro.locals;
+---
+
+<section id="awards" class="section-wrapper">
+  <div class="container container-narrow">
+    <header>
+      <h2 class="section-title">{getTranslation(t, 'awardsTitle')}</h2>
+    </header>
+
+    {awards.map((award) => (
+      <Award award={award} />
+    ))}
+  </div>
+</section>

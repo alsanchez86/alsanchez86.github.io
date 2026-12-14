@@ -1,20 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Date from '@components/Date.astro';
-import { getTranslation } from '@i18n/utils';
+import { getTranslation } from '@utils/i18n';
 import SkillItemBadgeBatch from '@components/SkillItemBadgeBatch.astro';
-import { SkillItemModel } from '@/models/skill-item';
-import svgAnimated from '@assets/svg-animated.svg';
-import { Image } from 'astro:assets';
+import { SkillItemModel } from '@models/skill-item';
+import { getPublishedPosts, getReadingTime, getRssUrl } from '@utils/blog';
 
-export { getStaticPaths } from '@i18n/utils';
+export { getStaticPaths } from '@utils/i18n';
 
 const { locale, t } = Astro.locals;
-const posts = (
-  await getCollection('blog', ({ id }) => id.startsWith(`${locale}/`))
-).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = await getPublishedPosts(locale);
+const rssUrl = getRssUrl(locale);
 ---
 
 <BaseLayout
@@ -22,31 +19,23 @@ const posts = (
   description={getTranslation(t, 'metaDescription')}
 >
   <section id="blog" class="blog-wrapper section-wrapper">
-    <Image
-      class="blog-background"
-      src={svgAnimated}
-      width={svgAnimated.width}
-      height={svgAnimated.height}
-      alt=""
-      aria-hidden="true"
-      decoding="async"
-    />
-
     <div class="container container-narrow blog-content">
       <header>
         <h1 class="section-title">
           {getTranslation(t, 'blogTitle')}{' '}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            fill="currentColor"
-            class="bi bi-rss-fill"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2m0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2m.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
-          </svg>
+          <a href={rssUrl} aria-label="RSS Feed" title="RSS Feed">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-rss-fill"
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+            >
+              <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm1.5 2.5c5.523 0 10 4.477 10 10a1 1 0 1 1-2 0 8 8 0 0 0-8-8 1 1 0 0 1 0-2m0 4a6 6 0 0 1 6 6 1 1 0 1 1-2 0 4 4 0 0 0-4-4 1 1 0 0 1 0-2m.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
+            </svg>
+          </a>
         </h1>
       </header>
 
@@ -54,18 +43,18 @@ const posts = (
         posts.map((post) => {
           const slug = post.id.replace(`${locale}/`, '');
           const postUrl = getRelativeLocaleUrl(locale, `/blog/${slug}`);
+          const readingTime = getReadingTime(post.body);
 
           return (
             <article class="blog-post">
               <a href={postUrl}>
                 <div class="blog-post-metadata">
                   <small>
-                    <Date date={post.data.date} />
+                    <Date date={post.data.pubDate} />
                   </small>
 
                   <small>
-                    {getTranslation(t, 'readingTime')}: {post.data.readingTime}{' '}
-                    min.
+                    {getTranslation(t, 'readingTime')}: {readingTime} min.
                   </small>
                 </div>
 
@@ -76,7 +65,7 @@ const posts = (
                 <p>{post.data.description}</p>
               </a>
 
-              {post.data.skills && (
+              {post.data.skills.length > 0 && (
                 <SkillItemBadgeBatch
                   skillItems={post.data.skills.map(
                     (skill) => new SkillItemModel({ name: skill }),

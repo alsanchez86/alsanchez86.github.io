@@ -4,12 +4,11 @@ export const es = {
   adobeFlashActionscript: 'Adobe Flash (ActionScript 3)',
   adobeFlashActionscriptTKey:
     'Desarrollo histórico de experiencias ricas interactivas, reproductores multimedia personalizados y plataformas e-learning completas mediante programación orientada a objetos basada en el estándar ECMAScript.',
-  adwardsTitle: 'Premios',
   agileMethodologies: 'Metodologías ágiles',
   aiAgentsTKey:
     'Diseño y despliegue de agentes de IA autónomos. Estructuración de capacidades de tool-calling, retención de contexto y ciclos de razonamiento multipaso para automatizar tareas web complejas.',
-  analiticaGtmDtm: 'Analítica (GTM, DTM)',
-  analiticaGtmDtmTKey:
+  analyticsGtmDtm: 'Analítica (GTM, DTM)',
+  analyticsGtmDtmTKey:
     'Implementación técnica y configuración estratégica de analítica web orientada a e-commerce y portales de alto tráfico, mediante la inyección estructurada de data layers, etiquetas, variables y disparadores personalizados.',
   angular: 'Angular',
   angularTKey:
@@ -21,12 +20,13 @@ export const es = {
   apacheSolrTKey:
     'Integración y consulta de motores de búsqueda empresarial basados en Lucene, configuración de esquemas de indexación estructurada, búsqueda facetada, tokenización y optimización de relevancia de resultados.',
   apisAndDataFormats: 'APIs y formatos de datos',
+  awardsTitle: 'Premios',
   awsLambdaS3Ec2: 'AWS (Lambda, S3, EC2)',
   awsLambdaS3Ec2TKey:
     'Operación y despliegue sobre infraestructura en la nube, incluyendo almacenamiento estático, provisión de servidores escalables de cómputo elástico y orquestación de funciones serverless.',
   backend: 'Backend',
   barcelona: 'Barcelona, España',
-  betixDate: 'Agosto 2017 - Diciembre 2019',
+  betixDate: 'Agosto 2017 – Diciembre 2019',
   betixDescription:
     '<p>Senior Frontend Developer en el desarrollo de plataformas web e-commerce de ticketing de tráfico masivo para clientes de primer nivel como el <strong>FC Barcelona</strong>, <strong>Real Madrid</strong>, <strong>Atlético de Madrid</strong> y <strong>El Corte Inglés</strong>, utilizando tecnologías como React, TypeScript y AngularJS.</p><p>Creación de experiencias interactivas avanzadas mediante librerías JavaScript a medida para la visualización de renderizados 3D en 360° de estadios y recintos, complementada con el desarrollo de herramientas internas de automatización con Node.js, Shell scripting y Python (Cinema 4D).</p><p>Responsable de la estrategia de Analítica Web (GTM, DTM), pruebas de rendimiento y optimización continua para garantizar la alta disponibilidad y una experiencia fluida durante grandes picos de tráfico.</p>',
   betixPosition: 'Senior Frontend Developer',
@@ -40,14 +40,13 @@ export const es = {
   bower: 'Bower',
   bowerTKey:
     'Manejo fundamental del gestor histórico de dependencias frontend, utilizado ampliamente para la integración de librerías planas, frameworks y activos estáticos en arquitecturas web tradicionales.',
-  cccDate: 'Septiembre 2022 - Actualmente',
+  cccDate: 'Septiembre 2022 – Actualmente',
   cccDescription:
     '<p>Senior Frontend Architect y Technical Team Leader con experiencia en proyectos de alto impacto en sectores especializados como el farmacéutico, colaborando con clientes de primer nivel como <strong>Pfizer</strong> y <strong>Boehringer Ingelheim</strong>.</p><p>Especializado en el desarrollo de plataformas empresariales como <strong>Search &amp; Analytics</strong> (un avanzado motor de búsqueda semántica para el sector farmacéutico), <strong>Evidences Insight</strong> (una herramienta de extracción de datos documentales que genera informes médicos en tiempo real a partir de literatura científica), <strong>Ticket Management</strong> (un sistema de gestión de flujos de trabajo en tiempo real) y <strong>Libraries</strong> (una plataforma de directorios virtuales multiusuario), además de interfaces conversacionales interactivas impulsadas por agentes de IA.</p><p>Responsable de liderar equipos de más de 4 desarrolladores, definir la arquitectura técnica frontend y guiar decisiones estratégicas de negocio.</p><p>Impulsor activo de la calidad y mantenibilidad del código mediante la redacción de documentación técnica orientada a reducir la deuda técnica, junto con mentoría transversal para fomentar el crecimiento del equipo.</p><p>Especializado en el ecosistema Ember, con sólida experiencia en arquitecturas SSR (FastBoot), integración con AWS, adopción de protocolos WebMCP y suites de pruebas automatizadas con QUnit y Jest.</p>',
   cccHackathonDate: 'Abril 2026',
   cccHackathonDescription:
     '<p>Galardonado con el premio <strong>Most Business Focused</strong> en 2026 en el hackathon de <strong>Copyright Clearance Center</strong>, compitiendo contra 10 equipos internacionales de países como EE. UU., Ucrania, Reino Unido y España, tras liderar el desarrollo integral de un agente de IA para la automatización de tareas en plataformas web corporativas mediante protocolos WebMCP.</p>',
   cccPosition: 'Senior Frontend Architect y Líder de Equipo',
-  certificationsTitle: 'Certificaciones',
   coffeescript: 'CoffeeScript',
   coffeescriptTKey:
     'Dominio fluido en la escritura de código conciso y expresivo, comprensión profunda de su compilación a JavaScript estándar, manejo de clases y contextos léxicos en arquitecturas que adoptaron este lenguaje de forma intensiva.',
@@ -55,7 +54,6 @@ export const es = {
   composerTKey:
     'Uso funcional para la instalación, actualización y carga automática (autoloading) de librerías y componentes del ecosistema PHP, garantizando la compatibilidad entre paquetes en arquitecturas backend.',
   contact: 'Contacto',
-  contactDownloadCV: 'Descargar CV',
   contactFormEmail: 'Correo electrónico',
   contactFormEmailPlaceholder: 'nombre@ejemplo.com',
   contactFormError:
@@ -68,7 +66,7 @@ export const es = {
   contactFormSubmit: 'Enviar',
   contactFormSuccess:
     'Mensaje enviado correctamente. Me pondré en contacto contigo lo antes posible.',
-  crealogixDate: 'Marzo 2017 - Agosto 2017',
+  crealogixDate: 'Marzo 2017 – Agosto 2017',
   crealogixDescription:
     '<p>Full Stack Developer responsable del desarrollo end-to-end y la evolución de aplicaciones y portales web para marcas líderes de gran consumo, destacando el portal corporativo de <strong>Danone S.A.</strong> y la web app <strong>Eres Impulso</strong> de <strong>Font Vella</strong>.</p><p>Implementación técnica fullstack con Angular, AngularJS, TypeScript, PHP (CodeIgniter) y SQL, además del mantenimiento evolutivo, resolución de incidencias complejas y optimización continua del rendimiento para asegurar la estabilidad operativa.</p><p>Gestión del flujo de trabajo y administración de repositorios en GitHub, estandarización de convenciones de código y elaboración de documentación técnica de proyecto para garantizar su escalabilidad.</p>',
   crealogixPosition: 'Full Stack Developer',
@@ -112,7 +110,7 @@ export const es = {
   eslint: 'ESLint',
   eslintTKey:
     'Análisis estático de código para identificar y corregir patrones problemáticos en JavaScript/TypeScript. Configuración de reglas estrictas para asegurar la calidad, prevenir bugs y mantener estándares arquitectónicos.',
-  existoDate: 'Junio 2012 - Octubre 2014',
+  existoDate: 'Junio 2012 – Octubre 2014',
   existoDescription:
     '<p>Full Stack Developer responsable del diseño integral e implementación de portales web corporativos y tiendas e-commerce en diversos sectores, destacando clientes como el <strong>Grupo Hispasat</strong>, <strong>Mercer Hoteles Barcelona</strong> y la plataforma de comercio electrónico <strong>Tramas + Malbatex</strong>.</p><p>Responsable del desarrollo y mantenimiento evolutivo de <strong>e-conecta</strong>, el CMS propio de la compañía, implementando nuevas funcionalidades fullstack a medida con PHP, Smarty, SQL, JavaScript y jQuery.</p><p>Soporte técnico especializado sobre <strong>e-conecta</strong>, resolución de incidencias en producción y tareas continuas de mantenimiento operativo para asegurar la estabilidad de las plataformas.</p>',
   existoPosition: 'Full Stack Developer y Soporte Técnico',
@@ -127,7 +125,7 @@ export const es = {
   foundation: 'Foundation',
   foundationTKey:
     'Sólido manejo del framework responsivo, implementando su sistema semántico de columnas, componentes orientados a la accesibilidad y configuración modular para garantizar un diseño visual consistente y adaptable a cualquier dispositivo.',
-  freelanceDate: 'Febrero 2012 - Mayo 2012',
+  freelanceDate: 'Febrero 2012 – Mayo 2012',
   freelanceDescription:
     '<p>Full Stack Developer freelance responsable del desarrollo íntegro de la plataforma online para la comunidad de estudiantes del <a href="https://iaic.us.es/" target="_blank" rel="noopener noreferrer"><strong>Instituto Andaluz Interuniversitario de Criminología</strong></a> de la <strong>Universidad de Sevilla</strong>.</p><p>Cobertura del ciclo completo del proyecto, desde la definición de la arquitectura técnica y la lógica del servidor con PHP y SQL hasta la implementación de una interfaz web accesible e intuitiva con JavaScript, jQuery, HTML y CSS.</p><p>Gestión directa de requisitos funcionales con el ámbito universitario para entregar un entorno seguro, funcional y alineado con los estándares académicos requeridos.</p>',
   freelancePosition: 'Full Stack Developer',
@@ -135,7 +133,7 @@ export const es = {
   functionalProgramming: 'Programación funcional',
   functionalProgrammingTKey:
     'Aplicación de principios funcionales avanzados como inmutabilidad, funciones puras, currying, funciones de orden superior y composición. Enfoque estructurado para flujos de datos declarativos, minimizando efectos secundarios.',
-  gaesaDate: 'Julio 2010 - Enero 2012',
+  gaesaDate: 'Julio 2010 – Enero 2012',
   gaesaDescription:
     '<p>Full Stack Developer enfocado en el desarrollo de plataformas web de e-learning para estudiantes y aplicaciones multimedia interactivas.</p><p>Implementación de módulos web frontend y backend con PHP, SQL, JavaScript, HTML y CSS, junto con la producción de contenidos educativos interactivos desarrollados en Adobe Flash (ActionScript 3.0).</p><p>Participación en soluciones educativas digitales para la <strong>Junta de Andalucía</strong>, garantizando entornos accesibles e interactivos con una navegación adaptada a las necesidades pedagógicas institucionales.</p>',
   gaesaPosition: 'Full Stack Developer',
@@ -211,9 +209,8 @@ export const es = {
     'Entorno principal de desarrollo, dominio del ecosistema Apple para la gestión eficiente del flujo de trabajo, configuración de herramientas de desarrollo (Homebrew, terminales personalizadas) y pruebas multiplataforma.',
   managementAndStrategy: 'Gestión y estrategia',
   menuAbout: 'Sobre mí',
-  menuAdwards: 'Premios',
+  menuAwards: 'Premios',
   menuBlog: 'Blog',
-  menuCertifications: 'Certificaciones',
   menuContact: 'Contacto',
   menuEducation: 'Educación',
   menuExperience: 'Experiencia',
@@ -221,7 +218,8 @@ export const es = {
   mercurial: 'Mercurial',
   mercurialTKey:
     'Experiencia sólida en la gestión distribuida de repositorios y control de revisiones durante etapas de desarrollo corporativo, facilitando el trabajo paralelo y la trazabilidad del código fuente.',
-  metaDescription: 'Ángel Sánchez - Arquitecto de Software Senior',
+  metaDescription:
+    'Arquitecto de Software Senior con más de 15 años de experiencia en aplicaciones web escalables, sistemas UI y flujos con agentes de IA.',
   metaTitle: 'Ángel Sánchez - Arquitecto de Software Senior',
   mocha: 'Mocha',
   mochaTKey:
@@ -245,9 +243,9 @@ export const es = {
   npm: 'npm',
   npmTKey:
     'Conocimiento experto en la resolución del árbol de dependencias, publicación de paquetes privados, ejecución de scripts de ciclo de vida, auditoría de seguridad y gestión eficiente del ecosistema JavaScript.',
-  nttDataDate: 'Enero 2020 - Agosto 2022',
+  nttDataDate: 'Enero 2020 – Agosto 2022',
   nttDataDescription:
-    '<p>Senior Frontend Developer, Technical Team Leader y Center Leader Specialist (CLS) responsable de definir directrices de arquitectura, liderar la toma de decisiones técnicas y dirigir equipos de 5 desarrolladores para entregar soluciones digitales críticas a nivel institucional y europeo.</p><p>Responsable de liderar la arquitectura frontend de aplicaciones empresariales basadas en React y Next.js (SSR), combinando un diseño técnico escalable con la integración de servicios seguros de alta concurrencia y pruebas unitarias y E2E con Jest.</p><p>Participación en iniciativas clave como el desarrollo de aplicaciones web en React para la <strong>Oficina Europea de Patentes (EPO)</strong> y la plataforma <strong>MetAJob</strong>, orientada a conectar orientadores laborales con demandantes de empleo.</p><p>Contribución al desarrollo backend mediante la implementación de un middleware REST API con NestJS y Node.js para el sistema educativo <strong>iPasen</strong> de la <strong>Junta de Andalucía</strong>.</p>',
+    '<p>Senior Frontend Developer, Technical Team Leader y Center Leader Specialist (CLS) responsable de definir directrices de arquitectura, liderar la toma de decisiones técnicas y dirigir equipos de 5 desarrolladores para entregar soluciones digitales críticas a nivel institucional y europeo.</p><p>Encargado de definir la arquitectura frontend de aplicaciones empresariales basadas en React y Next.js (SSR), combinando un diseño técnico escalable con la integración de servicios seguros de alta concurrencia y pruebas unitarias y E2E con Jest.</p><p>Participación en iniciativas clave como el desarrollo de aplicaciones web en React para la <strong>Oficina Europea de Patentes (EPO)</strong> y la plataforma <strong>MetAJob</strong>, orientada a conectar orientadores laborales con demandantes de empleo.</p><p>Contribución al desarrollo backend mediante la implementación de un middleware REST API con NestJS y Node.js para el sistema educativo <strong>iPasen</strong> de la <strong>Junta de Andalucía</strong>.</p>',
   nttDataPosition: 'Senior Frontend Developer y Líder de Equipo',
   otherTechnologies: 'Otros',
   photoshop: 'Photoshop',
@@ -354,11 +352,11 @@ export const es = {
   wikiBikesDate: 'Marzo 2014',
   wikiBikesDescription:
     '<p>Primer puesto en el ranking nacional de <strong>Wibikes</strong> en 2014, superando a otros 47 centros BTT de toda España gracias al diseño y despliegue integral del portal del Centro BTT Nevada (en <strong>Existo Diseño Web</strong>), unificando información técnica y turística para dinamizar el cicloturismo y la economía local.</p>',
-  wikiBikesTitle: 'Primer premio – wibikes.com',
+  wikiBikesTitle: 'Primer puesto – Ranking Nacional Wibikes',
   windows: 'Windows',
   windowsTKey:
     'Conocimiento experto del sistema operativo a nivel de administración, configuración de redes, entornos de desarrollo virtualizados (WSL2), soporte técnico y flujos de desarrollo multiplataforma.',
-  ximdexDate: 'Octubre 2014 - Marzo 2017',
+  ximdexDate: 'Octubre 2014 – Marzo 2017',
   ximdexDescription:
     '<p>Full Stack Developer y Técnico de Soporte enfocado en el desarrollo y evolución de <strong>Ximdex</strong>, un CMS semántico basado en XML orientado a la gestión avanzada de contenidos estructurados y la accesibilidad web (WCAG 2.0).</p><p>Desarrollo de módulos troncales de la plataforma como <strong>XFIND</strong>, <strong>XOWL</strong>, <strong>XLYRE</strong> y <strong>XRANK</strong>, así como la implementación de portales para entidades como la <strong>Agencia Española de Protección de Datos (AEPD)</strong>, la plataforma <strong>BRAE</strong> y el sitio corporativo de <strong>Open Ximdex Evolution</strong>.</p><p>Desarrollo fullstack integral con PHP, JavaScript, AngularJS, Apache Solr y Elasticsearch, junto con despliegues en producción, testing, documentación de proyectos y soporte técnico directo a clientes para la resolución ágil de incidencias.</p>',
   ximdexPosition: 'Full Stack Developer y Soporte Técnico',

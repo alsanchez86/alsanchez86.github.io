@@ -1,13 +1,13 @@
 import type { TKey } from '@/types/i18n';
 
-export interface Adward {
+export interface Award {
   id: string;
   title: TKey | string;
   date: TKey;
   description: TKey;
 }
 
-export const adwards = [
+export const awards = [
   {
     id: 'ccc-hackathon',
     title: 'CCC Hackathon 2026: <small>Most Business Focused</small>',
@@ -20,4 +20,4 @@ export const adwards = [
     date: 'wikiBikesDate',
     description: 'wikiBikesDescription',
   },
-] satisfies Array<Adward>;
+] satisfies Array<Award>;

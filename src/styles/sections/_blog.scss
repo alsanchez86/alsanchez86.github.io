@@ -4,31 +4,6 @@
   overflow-x: clip;
 }
 
-.blog-background {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translateX(-50%);
-  height: 100%;
-  width: 100%;
-  max-width: 1400px;
-  object-fit: cover;
-  opacity: 0.225;
-  pointer-events: none;
-  user-select: none;
-  z-index: -1;
-  -webkit-mask-image: radial-gradient(
-    ellipse 75% 65% at 50% 50%,
-    #000 25%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 75% 65% at 50% 50%,
-    #000 25%,
-    transparent 100%
-  );
-}
-
 .blog-content {
   position: relative;
   z-index: 1;

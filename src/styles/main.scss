@@ -46,6 +46,7 @@
 // Custom mixins
 @import 'mixins/animate_bar';
 @import 'mixins/blur';
+@import 'mixins/fade_in';
 
 // Custom overrides and base styles
 @import 'bootstrap_customize';
@@ -66,5 +67,4 @@
 @import 'sections/education';
 @import 'sections/skill';
 @import 'sections/post';
-@import 'sections/adward';
-@import 'sections/certification';
+@import 'sections/award';

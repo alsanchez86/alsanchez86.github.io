@@ -1,11 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { getLocale, toLocaleParam } from '@i18n/utils';
+import { render } from 'astro:content';
+import { getLocale, toLocaleParam } from '@utils/i18n';
 import PostLayout from '@layouts/PostLayout.astro';
+import { getPublishedPosts } from '@utils/blog';
 import type { Post } from '@/types/blog';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
+  const posts = await getPublishedPosts();
 
   return posts.map((post) => {
     const [postLang, ...slugParts] = post.id.split('/');

@@ -1,19 +1,7 @@
+import { Skill, SkillCategory } from '@/constants/skill';
 import {
-  ApisAndDataFormats,
-  Backend,
-  DatabasesAndSearch,
-  Design,
-  DevopsAndSystems,
-  Frontend,
-  Ia,
-  ManagementAndStrategy,
-  SkillType,
-  Testing,
-  ToolingAndVcs,
-} from '@/constants/skill';
-import {
-  type SkillCategory,
   SkillCategoryModel,
+  type AnySkillCategory,
 } from '@/models/skill-category';
 import type { TKey } from '@/types/i18n';
 
@@ -24,7 +12,7 @@ export interface Experience {
   city: TKey;
   position: TKey;
   description: TKey;
-  skillCategories: Array<SkillCategory>;
+  skillCategories: Array<AnySkillCategory>;
   companyLink?: string;
 }
 
@@ -38,49 +26,49 @@ export const experiences = [
     position: 'cccPosition',
     description: 'cccDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Typescript },
-        { name: Frontend.Javascript },
-        { name: Frontend.Ember },
-        { name: Frontend.ReduxAndContextApi },
-        { name: Frontend.D3 },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Sass },
-        { name: Frontend.Tailwind },
-        { name: Frontend.FunctionalProgramming },
-        { name: Frontend.Handlebars },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Typescript },
+        { name: Skill.Javascript },
+        { name: Skill.Ember },
+        { name: Skill.ReduxAndContextApi },
+        { name: Skill.D3 },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Sass },
+        { name: Skill.Tailwind },
+        { name: Skill.FunctionalProgramming },
+        { name: Skill.Handlebars },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Nodejs }]),
-      new SkillCategoryModel(SkillType.Testing, [
-        { name: Testing.Qunit },
-        { name: Testing.Msw },
-        { name: Testing.Jest },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Nodejs }]),
+      new SkillCategoryModel(SkillCategory.Testing, [
+        { name: Skill.Qunit },
+        { name: Skill.Msw },
+        { name: Skill.Jest },
       ]),
-      new SkillCategoryModel(SkillType.ToolingAndVcs, [
-        { name: ToolingAndVcs.Prettier },
-        { name: ToolingAndVcs.Eslint },
-        { name: ToolingAndVcs.Github },
-        { name: ToolingAndVcs.Npm },
+      new SkillCategoryModel(SkillCategory.ToolingAndVcs, [
+        { name: Skill.Prettier },
+        { name: Skill.Eslint },
+        { name: Skill.Github },
+        { name: Skill.Npm },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Docker },
-        { name: DevopsAndSystems.AwsLambdaS3Ec2 },
-        { name: DevopsAndSystems.Linux },
-        { name: DevopsAndSystems.Macos },
-        { name: DevopsAndSystems.Jenkins },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Docker },
+        { name: Skill.AwsLambdaS3Ec2 },
+        { name: Skill.Linux },
+        { name: Skill.Macos },
+        { name: Skill.Jenkins },
       ]),
-      new SkillCategoryModel(SkillType.ApisAndDataFormats, [
-        { name: ApisAndDataFormats.Swagger },
-        { name: ApisAndDataFormats.Postman },
+      new SkillCategoryModel(SkillCategory.ApisAndDataFormats, [
+        { name: Skill.Swagger },
+        { name: Skill.Postman },
       ]),
-      new SkillCategoryModel(SkillType.ManagementAndStrategy, [
-        { name: ManagementAndStrategy.Jira },
-        { name: ManagementAndStrategy.Scrum },
-        { name: ManagementAndStrategy.AnaliticaGtmDtm },
-        { name: ManagementAndStrategy.TechnicalDocumentation },
+      new SkillCategoryModel(SkillCategory.ManagementAndStrategy, [
+        { name: Skill.Jira },
+        { name: Skill.Scrum },
+        { name: Skill.AnalyticsGtmDtm },
+        { name: Skill.TechnicalDocumentation },
       ]),
-      new SkillCategoryModel(SkillType.Ia, [{ name: Ia.Webmcp }]),
+      new SkillCategoryModel(SkillCategory.Ia, [{ name: Skill.Webmcp }]),
     ],
   },
   {
@@ -92,44 +80,44 @@ export const experiences = [
     position: 'nttDataPosition',
     description: 'nttDataDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Typescript },
-        { name: Frontend.Javascript },
-        { name: Frontend.Nextjs },
-        { name: Frontend.React },
-        { name: Frontend.ReduxAndContextApi },
-        { name: Frontend.Primereact },
-        { name: Frontend.Rxjs },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Sass },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Typescript },
+        { name: Skill.Javascript },
+        { name: Skill.Nextjs },
+        { name: Skill.React },
+        { name: Skill.ReduxAndContextApi },
+        { name: Skill.Primereact },
+        { name: Skill.Rxjs },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Sass },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [
-        { name: Backend.Nodejs },
-        { name: Backend.Nestjs },
-        { name: Backend.Express },
+      new SkillCategoryModel(SkillCategory.Backend, [
+        { name: Skill.Nodejs },
+        { name: Skill.Nestjs },
+        { name: Skill.Express },
       ]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Mongodb },
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Mongodb },
       ]),
-      new SkillCategoryModel(SkillType.Testing, [{ name: Testing.Jest }]),
-      new SkillCategoryModel(SkillType.ApisAndDataFormats, [
-        { name: ApisAndDataFormats.Swagger },
+      new SkillCategoryModel(SkillCategory.Testing, [{ name: Skill.Jest }]),
+      new SkillCategoryModel(SkillCategory.ApisAndDataFormats, [
+        { name: Skill.Swagger },
       ]),
-      new SkillCategoryModel(SkillType.ToolingAndVcs, [
-        { name: ToolingAndVcs.Github },
-        { name: ToolingAndVcs.Npm },
+      new SkillCategoryModel(SkillCategory.ToolingAndVcs, [
+        { name: Skill.Github },
+        { name: Skill.Npm },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Docker },
-        { name: DevopsAndSystems.AwsLambdaS3Ec2 },
-        { name: DevopsAndSystems.Linux },
-        { name: DevopsAndSystems.Windows },
-        { name: DevopsAndSystems.Jenkins },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Docker },
+        { name: Skill.AwsLambdaS3Ec2 },
+        { name: Skill.Linux },
+        { name: Skill.Windows },
+        { name: Skill.Jenkins },
       ]),
-      new SkillCategoryModel(SkillType.ManagementAndStrategy, [
-        { name: ManagementAndStrategy.Jira },
-        { name: ManagementAndStrategy.Scrum },
+      new SkillCategoryModel(SkillCategory.ManagementAndStrategy, [
+        { name: Skill.Jira },
+        { name: Skill.Scrum },
       ]),
     ],
   },
@@ -142,48 +130,48 @@ export const experiences = [
     position: 'betixPosition',
     description: 'betixDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Typescript },
-        { name: Frontend.Javascript },
-        { name: Frontend.React },
-        { name: Frontend.ReduxAndContextApi },
-        { name: Frontend.Angularjs },
-        { name: Frontend.Bootstrap },
-        { name: Frontend.D3 },
-        { name: Frontend.Konva },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Sass },
-        { name: Frontend.Less },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Typescript },
+        { name: Skill.Javascript },
+        { name: Skill.React },
+        { name: Skill.ReduxAndContextApi },
+        { name: Skill.Angularjs },
+        { name: Skill.Bootstrap },
+        { name: Skill.D3 },
+        { name: Skill.Konva },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Sass },
+        { name: Skill.Less },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [
-        { name: Backend.Nodejs },
-        { name: Backend.Python },
-        { name: Backend.Java },
+      new SkillCategoryModel(SkillCategory.Backend, [
+        { name: Skill.Nodejs },
+        { name: Skill.Python },
+        { name: Skill.Java },
       ]),
-      new SkillCategoryModel(SkillType.Testing, [
-        { name: Testing.Jasmine },
-        { name: Testing.Mocha },
+      new SkillCategoryModel(SkillCategory.Testing, [
+        { name: Skill.Jasmine },
+        { name: Skill.Mocha },
       ]),
-      new SkillCategoryModel(SkillType.ToolingAndVcs, [
-        { name: ToolingAndVcs.Requirejs },
-        { name: ToolingAndVcs.Grunt },
-        { name: ToolingAndVcs.Gulp },
-        { name: ToolingAndVcs.Webpack },
-        { name: ToolingAndVcs.Mercurial },
-        { name: ToolingAndVcs.Github },
-        { name: ToolingAndVcs.Npm },
+      new SkillCategoryModel(SkillCategory.ToolingAndVcs, [
+        { name: Skill.Requirejs },
+        { name: Skill.Grunt },
+        { name: Skill.Gulp },
+        { name: Skill.Webpack },
+        { name: Skill.Mercurial },
+        { name: Skill.Github },
+        { name: Skill.Npm },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.ShellScript },
-        { name: DevopsAndSystems.AwsLambdaS3Ec2 },
-        { name: DevopsAndSystems.Linux },
-        { name: DevopsAndSystems.Windows },
-        { name: DevopsAndSystems.Jenkins },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.ShellScript },
+        { name: Skill.AwsLambdaS3Ec2 },
+        { name: Skill.Linux },
+        { name: Skill.Windows },
+        { name: Skill.Jenkins },
       ]),
-      new SkillCategoryModel(SkillType.ManagementAndStrategy, [
-        { name: ManagementAndStrategy.AnaliticaGtmDtm },
-        { name: ManagementAndStrategy.Scrum },
+      new SkillCategoryModel(SkillCategory.ManagementAndStrategy, [
+        { name: Skill.AnalyticsGtmDtm },
+        { name: Skill.Scrum },
       ]),
     ],
   },
@@ -196,34 +184,34 @@ export const experiences = [
     position: 'crealogixPosition',
     description: 'crealogixDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Javascript },
-        { name: Frontend.Angular },
-        { name: Frontend.Angularjs },
-        { name: Frontend.Jquery },
-        { name: Frontend.Typescript },
-        { name: Frontend.Bootstrap },
-        { name: Frontend.Foundation },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Sass },
-        { name: Frontend.Less },
-        { name: Frontend.Twig },
-        { name: Frontend.Blade },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Javascript },
+        { name: Skill.Angular },
+        { name: Skill.Angularjs },
+        { name: Skill.Jquery },
+        { name: Skill.Typescript },
+        { name: Skill.Bootstrap },
+        { name: Skill.Foundation },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Sass },
+        { name: Skill.Less },
+        { name: Skill.Twig },
+        { name: Skill.Blade },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Php }]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Sql },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Php }]),
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Sql },
       ]),
-      new SkillCategoryModel(SkillType.ToolingAndVcs, [
-        { name: ToolingAndVcs.Grunt },
-        { name: ToolingAndVcs.Gulp },
-        { name: ToolingAndVcs.Github },
-        { name: ToolingAndVcs.Npm },
-        { name: ToolingAndVcs.Bower },
+      new SkillCategoryModel(SkillCategory.ToolingAndVcs, [
+        { name: Skill.Grunt },
+        { name: Skill.Gulp },
+        { name: Skill.Github },
+        { name: Skill.Npm },
+        { name: Skill.Bower },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Linux },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Linux },
       ]),
     ],
   },
@@ -236,51 +224,51 @@ export const experiences = [
     position: 'ximdexPosition',
     description: 'ximdexDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Javascript },
-        { name: Frontend.Jquery },
-        { name: Frontend.Riot },
-        { name: Frontend.Angularjs },
-        { name: Frontend.Coffeescript },
-        { name: Frontend.Bootstrap },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Less },
-        { name: Frontend.Sass },
-        { name: Frontend.Twig },
-        { name: Frontend.Blade },
-        { name: Frontend.Smarty },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Javascript },
+        { name: Skill.Jquery },
+        { name: Skill.Riot },
+        { name: Skill.Angularjs },
+        { name: Skill.Coffeescript },
+        { name: Skill.Bootstrap },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Less },
+        { name: Skill.Sass },
+        { name: Skill.Twig },
+        { name: Skill.Blade },
+        { name: Skill.Smarty },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Php }]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Sql },
-        { name: DatabasesAndSearch.ApacheSolr },
-        { name: DatabasesAndSearch.Elasticsearch },
-        { name: DatabasesAndSearch.Kibana },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Php }]),
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Sql },
+        { name: Skill.ApacheSolr },
+        { name: Skill.Elasticsearch },
+        { name: Skill.Kibana },
       ]),
-      new SkillCategoryModel(SkillType.ApisAndDataFormats, [
-        { name: ApisAndDataFormats.Json },
+      new SkillCategoryModel(SkillCategory.ApisAndDataFormats, [
+        { name: Skill.Json },
       ]),
-      new SkillCategoryModel(SkillType.ToolingAndVcs, [
-        { name: ToolingAndVcs.Grunt },
-        { name: ToolingAndVcs.Gulp },
-        { name: ToolingAndVcs.Github },
-        { name: ToolingAndVcs.Npm },
-        { name: ToolingAndVcs.Composer },
-        { name: ToolingAndVcs.Bower },
+      new SkillCategoryModel(SkillCategory.ToolingAndVcs, [
+        { name: Skill.Grunt },
+        { name: Skill.Gulp },
+        { name: Skill.Github },
+        { name: Skill.Npm },
+        { name: Skill.Composer },
+        { name: Skill.Bower },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Linux },
-        { name: DevopsAndSystems.Windows },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Linux },
+        { name: Skill.Windows },
       ]),
-      new SkillCategoryModel(SkillType.ManagementAndStrategy, [
-        { name: ManagementAndStrategy.Scrum },
+      new SkillCategoryModel(SkillCategory.ManagementAndStrategy, [
+        { name: Skill.Scrum },
       ]),
-      new SkillCategoryModel(SkillType.Design, [
-        { name: Design.Illustrator },
-        { name: Design.Photoshop },
-        { name: Design.Fireworks },
-        { name: Design.Gimp },
+      new SkillCategoryModel(SkillCategory.Design, [
+        { name: Skill.Illustrator },
+        { name: Skill.Photoshop },
+        { name: Skill.Fireworks },
+        { name: Skill.Gimp },
       ]),
     ],
   },
@@ -293,30 +281,30 @@ export const experiences = [
     position: 'existoPosition',
     description: 'existoDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Javascript },
-        { name: Frontend.Jquery },
-        { name: Frontend.Bootstrap },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
-        { name: Frontend.Less },
-        { name: Frontend.Sass },
-        { name: Frontend.Smarty },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Javascript },
+        { name: Skill.Jquery },
+        { name: Skill.Bootstrap },
+        { name: Skill.Html },
+        { name: Skill.Css },
+        { name: Skill.Less },
+        { name: Skill.Sass },
+        { name: Skill.Smarty },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Php }]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Sql },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Php }]),
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Sql },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Windows },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Windows },
       ]),
-      new SkillCategoryModel(SkillType.ManagementAndStrategy, [
-        { name: ManagementAndStrategy.Lean },
+      new SkillCategoryModel(SkillCategory.ManagementAndStrategy, [
+        { name: Skill.Lean },
       ]),
-      new SkillCategoryModel(SkillType.Design, [
-        { name: Design.Illustrator },
-        { name: Design.Photoshop },
-        { name: Design.Fireworks },
+      new SkillCategoryModel(SkillCategory.Design, [
+        { name: Skill.Illustrator },
+        { name: Skill.Photoshop },
+        { name: Skill.Fireworks },
       ]),
     ],
   },
@@ -329,18 +317,18 @@ export const experiences = [
     position: 'freelancePosition',
     description: 'freelanceDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Javascript },
-        { name: Frontend.Jquery },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Javascript },
+        { name: Skill.Jquery },
+        { name: Skill.Html },
+        { name: Skill.Css },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Php }]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Sql },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Php }]),
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Sql },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Windows },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Windows },
       ]),
     ],
   },
@@ -353,23 +341,23 @@ export const experiences = [
     position: 'gaesaPosition',
     description: 'gaesaDescription',
     skillCategories: [
-      new SkillCategoryModel(SkillType.Frontend, [
-        { name: Frontend.Javascript },
-        { name: Frontend.Html },
-        { name: Frontend.Css },
+      new SkillCategoryModel(SkillCategory.Frontend, [
+        { name: Skill.Javascript },
+        { name: Skill.Html },
+        { name: Skill.Css },
       ]),
-      new SkillCategoryModel(SkillType.Backend, [{ name: Backend.Php }]),
-      new SkillCategoryModel(SkillType.DatabasesAndSearch, [
-        { name: DatabasesAndSearch.Sql },
+      new SkillCategoryModel(SkillCategory.Backend, [{ name: Skill.Php }]),
+      new SkillCategoryModel(SkillCategory.DatabasesAndSearch, [
+        { name: Skill.Sql },
       ]),
-      new SkillCategoryModel(SkillType.DevopsAndSystems, [
-        { name: DevopsAndSystems.Windows },
+      new SkillCategoryModel(SkillCategory.DevopsAndSystems, [
+        { name: Skill.Windows },
       ]),
-      new SkillCategoryModel(SkillType.Design, [
-        { name: Design.Illustrator },
-        { name: Design.Photoshop },
-        { name: Design.Fireworks },
-        { name: Design.AdobeFlashActionscript },
+      new SkillCategoryModel(SkillCategory.Design, [
+        { name: Skill.Illustrator },
+        { name: Skill.Photoshop },
+        { name: Skill.Fireworks },
+        { name: Skill.AdobeFlashActionscript },
       ]),
     ],
   },

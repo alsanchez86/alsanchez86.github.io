@@ -1,0 +1,33 @@
+---
+import { getTranslation } from '@utils/i18n';
+import type { Award } from '@data/index/award';
+
+interface Props {
+  award: Award;
+}
+
+const { award } = Astro.props;
+const { t } = Astro.locals;
+---
+
+<article id={award.id} class="award-item">
+  <div class="row">
+    <div class="col-sm-12 col-md-9">
+      <div class="award-item-header">
+        <header>
+          <h3>
+            <Fragment set:html={getTranslation(t, award.title)} />
+          </h3>
+        </header>
+
+        <h5>{getTranslation(t, award.date)}</h5>
+      </div>
+
+      <div class="award-description">
+        <Fragment set:html={getTranslation(t, award.description)} />
+      </div>
+    </div>
+
+    <div class="d-none d-md-block col-md-3"></div>
+  </div>
+</article>

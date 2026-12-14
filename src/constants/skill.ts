@@ -1,7 +1,7 @@
 /**
- * Exhaustive PascalCase enum-like map validated against Skill keys.
+ * Exhaustive PascalCase enum-like map of skill categories.
  */
-export const SkillType = {
+export const SkillCategory = {
   Language: 'language',
   Frontend: 'frontend',
   Backend: 'backend',
@@ -13,20 +13,20 @@ export const SkillType = {
   Ia: 'ia',
   DatabasesAndSearch: 'databasesAndSearch',
   Design: 'design',
-} as const satisfies { [K in SkillKey as Capitalize<K>]: K };
+} as const;
 
-export type SkillType = typeof SkillType;
-export type SkillTypeKey = keyof SkillType;
-export type SkillTypeValue = ValuesFromConst<SkillType>;
+export type SkillCategory = typeof SkillCategory;
+export type SkillCategoryKey = keyof SkillCategory;
+export type SkillCategoryValue = ValuesFromConst<SkillCategory>;
 
 /**
  * Single source of truth for all skills grouped by category.
  */
-export const Skill = {
-  language: {
+export const SkillsByCategory = {
+  [SkillCategory.Language]: {
     English: 'english',
   },
-  frontend: {
+  [SkillCategory.Frontend]: {
     Typescript: 'typescript',
     Javascript: 'javascript',
     Ember: 'ember',
@@ -55,7 +55,7 @@ export const Skill = {
     Smarty: 'smarty',
     Handlebars: 'handlebars',
   },
-  backend: {
+  [SkillCategory.Backend]: {
     Nodejs: 'nodejs',
     Nestjs: 'nestjs',
     Express: 'express',
@@ -64,14 +64,14 @@ export const Skill = {
     Php: 'php',
     Symfony: 'symfony',
   },
-  testing: {
+  [SkillCategory.Testing]: {
     Qunit: 'qunit',
     Msw: 'msw',
     Jest: 'jest',
     Jasmine: 'jasmine',
     Mocha: 'mocha',
   },
-  toolingAndVcs: {
+  [SkillCategory.ToolingAndVcs]: {
     Prettier: 'prettier',
     Eslint: 'eslint',
     Github: 'github',
@@ -84,7 +84,7 @@ export const Skill = {
     Bower: 'bower',
     Composer: 'composer',
   },
-  devopsAndSystems: {
+  [SkillCategory.DevopsAndSystems]: {
     Docker: 'docker',
     AwsLambdaS3Ec2: 'awsLambdaS3Ec2',
     Linux: 'linux',
@@ -94,56 +94,60 @@ export const Skill = {
     ShellScript: 'shellScript',
     Ssh: 'ssh',
   },
-  apisAndDataFormats: {
+  [SkillCategory.ApisAndDataFormats]: {
     RestApi: 'restApi',
     Swagger: 'swagger',
     Postman: 'postman',
     Json: 'json',
   },
-  managementAndStrategy: {
+  [SkillCategory.ManagementAndStrategy]: {
     Jira: 'jira',
     Scrum: 'scrum',
-    AnaliticaGtmDtm: 'analiticaGtmDtm',
+    AnalyticsGtmDtm: 'analyticsGtmDtm',
     Lean: 'lean',
     SoftwareArchitecture: 'softwareArchitecture',
     TechnicalDocumentation: 'technicalDocumentation',
   },
-  ia: {
+  [SkillCategory.Ia]: {
     Webmcp: 'webmcp',
   },
-  databasesAndSearch: {
+  [SkillCategory.DatabasesAndSearch]: {
     Mongodb: 'mongodb',
     Sql: 'sql',
     ApacheSolr: 'apacheSolr',
     Elasticsearch: 'elasticsearch',
     Kibana: 'kibana',
   },
-  design: {
+  [SkillCategory.Design]: {
     Illustrator: 'illustrator',
     Photoshop: 'photoshop',
     Fireworks: 'fireworks',
     Gimp: 'gimp',
     AdobeFlashActionscript: 'adobeFlashActionscript',
   },
+} as const satisfies Record<SkillCategoryValue, Record<string, string>>;
+
+export type SkillsByCategory = typeof SkillsByCategory;
+export type SkillsByCategoryKey = keyof SkillsByCategory;
+export type SkillsByCategoryValue = ValuesFromConst<SkillsByCategory>;
+
+/**
+ * Flat enum-like map of all individual skills.
+ */
+export const Skill = {
+  ...SkillsByCategory.language,
+  ...SkillsByCategory.frontend,
+  ...SkillsByCategory.backend,
+  ...SkillsByCategory.testing,
+  ...SkillsByCategory.toolingAndVcs,
+  ...SkillsByCategory.devopsAndSystems,
+  ...SkillsByCategory.apisAndDataFormats,
+  ...SkillsByCategory.managementAndStrategy,
+  ...SkillsByCategory.ia,
+  ...SkillsByCategory.databasesAndSearch,
+  ...SkillsByCategory.design,
 } as const;
 
 export type Skill = typeof Skill;
 export type SkillKey = keyof Skill;
-export type SkillValue = ValuesFromConst<SkillKey>;
-
-/**
- * Individual category exports (backwards compatibility).
- */
-export const {
-  language: Language,
-  frontend: Frontend,
-  backend: Backend,
-  testing: Testing,
-  toolingAndVcs: ToolingAndVcs,
-  devopsAndSystems: DevopsAndSystems,
-  apisAndDataFormats: ApisAndDataFormats,
-  managementAndStrategy: ManagementAndStrategy,
-  ia: Ia,
-  databasesAndSearch: DatabasesAndSearch,
-  design: Design,
-} = Skill;
+export type SkillValue = ValuesFromConst<Skill>;

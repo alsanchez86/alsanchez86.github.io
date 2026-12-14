@@ -1,16 +1,15 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Divider from '@components/Divider.astro';
-import { getTranslation } from '@i18n/utils';
 import About from '@components/index/About.astro';
 import Skills from '@components/index/Skills.astro';
 import Experiences from '@components/index/Experiences.astro';
 import Educations from '@components/index/Educations.astro';
 import Contact from '@components/index/Contact.astro';
-import Adwards from '@components/index/Adwards.astro';
-// import Certifications from '@components/index/Certifications.astro';
+import Awards from '@components/index/Awards.astro';
+import { getTranslation } from '@utils/i18n';
 
-export { getStaticPaths } from '@i18n/utils';
+export { getStaticPaths } from '@utils/i18n';
 
 const { t } = Astro.locals;
 ---
@@ -22,13 +21,8 @@ const { t } = Astro.locals;
   <About />
   <Divider variant={1} />
 
-  <Adwards />
+  <Awards />
   <Divider variant={2} />
-
-  <!--
-  <Certifications />
-  <Divider variant={3} />
-  -->
 
   <Skills />
   <Divider variant={4} />

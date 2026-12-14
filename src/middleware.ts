@@ -1,5 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
-import { getLocale, useTranslations } from '@i18n/utils';
+import { getLocale, useTranslations } from '@utils/i18n';
 
 /**
  * Astro middleware that resolves the active locale for each request

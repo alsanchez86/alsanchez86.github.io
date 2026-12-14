@@ -1,15 +1,15 @@
-import type { SkillKey } from '@/constants/skill';
+import type { SkillCategoryValue } from '@/constants/skill';
 import { SkillItemModel, type SkillItem } from '@/models/skill-item';
 import type { SkillsOf } from '@/types/skill';
 
 /**
  * Discriminated union of all valid SkillCategoryModel instances.
  */
-export type SkillCategory = {
-  [K in SkillKey]: SkillCategoryModel<K>;
-}[SkillKey];
+export type AnySkillCategory = {
+  [K in SkillCategoryValue]: SkillCategoryModel<K>;
+}[SkillCategoryValue];
 
-export class SkillCategoryModel<K extends SkillKey> {
+export class SkillCategoryModel<K extends SkillCategoryValue> {
   public readonly type: K;
   public readonly skillItems: Array<SkillItemModel<SkillsOf<K>>>;
 

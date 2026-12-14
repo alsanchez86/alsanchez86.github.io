@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { Locale } from '@i18n/consts';
-import { getCleanPath, getTranslation } from '@i18n/utils';
+import { getCleanPath, getTranslation } from '@utils/i18n';
 import Link from '@components/Link.astro';
 import type { TKey } from '@/types/i18n';
 
@@ -13,10 +13,9 @@ interface NavAnchorItem {
 const { locale, t } = Astro.locals;
 const cleanPath = getCleanPath(Astro.url.pathname);
 const altLocale = locale === Locale.Es ? Locale.En : Locale.Es;
-const navAnchors: NavAnchorItem[] = [
+const navAnchors: Array<NavAnchorItem> = [
   { id: 'about', labelKey: 'menuAbout' },
-  { id: 'adwards', labelKey: 'menuAdwards' },
-  // { id: 'certifications', labelKey: 'menuCertifications' },
+  { id: 'awards', labelKey: 'menuAwards' },
   { id: 'skills', labelKey: 'menuSkills' },
   { id: 'experience', labelKey: 'menuExperience' },
   { id: 'education', labelKey: 'menuEducation' },

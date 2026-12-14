@@ -1,10 +1,16 @@
 ---
-import { getTranslation } from '@i18n/utils';
+import { getTranslation } from '@utils/i18n';
 
-export { getStaticPaths } from '@i18n/utils';
+export { getStaticPaths } from '@utils/i18n';
 
 const { t } = Astro.locals;
-const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+
+if (!web3FormsKey || web3FormsKey === '') {
+  console.warn(
+    '[ContactForm] PUBLIC_WEB3FORMS_KEY is missing. Form submissions to Web3Forms will fail.',
+  );
+}
 ---
 
 <section id="contact" class="section-wrapper">
@@ -100,7 +106,6 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
                   id="contact-form-submit-btn"
                   type="submit"
                   class="btn btn-primary"
-                  disabled
                 >
                   {getTranslation(t, 'contactFormSubmit')}
                 </button>
@@ -135,6 +140,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 
 <script>
   const MIN_SUBMIT_DELAY_MS = 2500;
+  const FETCH_TIMEOUT_MS = 10000;
   const MAX_NAME_LENGTH = 100;
   const MAX_EMAIL_LENGTH = 254;
   const MAX_MESSAGE_LENGTH = 2000;
@@ -198,11 +204,15 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
       event.preventDefault();
 
       const formData = new FormData(form);
+      const accessKey = String(formData.get('access_key') ?? '').trim();
       const isHumanSubmission =
         Date.now() - loadedAt >= MIN_SUBMIT_DELAY_MS &&
         !formData.get('botcheck');
 
-      if (isHumanSubmission) {
+      if (!accessKey) {
+        clearStatus();
+        showStatus('error');
+      } else if (isHumanSubmission) {
         await submitContactForm(formData);
       }
     });
@@ -210,7 +220,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
     validateForm();
 
     /**
-     * Sends the form payload to Web3Forms and updates the UI according to the response.
+     * Sends the form payload to Web3Forms with a timeout and updates the UI according to the response.
      *
      * @param formData Collected form entries to submit.
      */
@@ -227,15 +237,17 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY;
             Accept: 'application/json',
           },
           body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
         const data = await response.json();
+        const isSuccess = response.ok && Boolean(data.success);
 
-        if (response.ok && data.success) {
+        if (isSuccess) {
           showStatus('success');
           form.reset();
           loadedAt = Date.now();
         } else {
-          throw new Error();
+          showStatus('error');
         }
       } catch {
         showStatus('error');

@@ -1,4 +1,4 @@
-.adward-item {
+.award-item {
   margin-bottom: $spacer * 3;
 
   &:last-child {
@@ -6,7 +6,7 @@
   }
 }
 
-.adward-item-header {
+.award-item-header {
   margin-bottom: $spacer;
 
   h3 {
@@ -18,7 +18,7 @@
   }
 }
 
-.adward-description {
+.award-description {
   p {
     &:last-child {
       margin-bottom: 0;

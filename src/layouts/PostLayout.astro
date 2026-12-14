@@ -1,21 +1,73 @@
 ---
 import { Image } from 'astro:assets';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Date from '@components/Date.astro';
+import { Locale, LocaleTag } from '@i18n/consts';
+import { getPublishedPosts } from '@utils/blog';
 import type { PostData } from '@/types/blog';
 
 type Props = PostData;
 
-const { title, description, date, image } = Astro.props;
+const { title, description, pubDate, updatedDate, image, skills } = Astro.props;
+const { locale } = Astro.locals;
+const targetLocale = locale === Locale.Es ? Locale.En : Locale.Es;
+const currentSlug = Astro.url.pathname
+  .replace(/^\/(?:(?:es|en)\/)?blog\//, '')
+  .replace(/\/$/, '');
+const translatedPosts = await getPublishedPosts(targetLocale);
+const isTranslated = translatedPosts.some(
+  (post) => post.id === `${targetLocale}/${currentSlug}`,
+);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const imageUrl = image ? new URL(image.src, Astro.site).toString() : undefined;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  ...(imageUrl && { image: imageUrl }),
+  datePublished: pubDate.toISOString(),
+  ...(updatedDate && { dateModified: updatedDate.toISOString() }),
+  inLanguage: LocaleTag[locale],
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalURL,
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Ángel Sánchez',
+    url: getAbsoluteLocaleUrl(locale, '/'),
+  },
+  ...(skills.length > 0 && { keywords: skills.join(', ') }),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  isTranslated={isTranslated}
+  type="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+  tags={skills}
+  structuredData={structuredData}
+>
   <article id="post" class="section-wrapper">
     <div class="container container-narrow">
-      {image && <Image class="spacer" src={image} alt={title} />}
+      {image && (
+        <Image
+          class="spacer"
+          src={image}
+          alt={title}
+          loading="eager"
+          fetchpriority="high"
+        />
+      )}
 
       <p>
-        <Date date={date} />
+        <Date date={pubDate} />
       </p>
 
       <header>
