@@ -4,11 +4,11 @@ import { getTranslation } from '@utils/i18n';
 export { getStaticPaths } from '@utils/i18n';
 
 const { t } = Astro.locals;
-const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY?.trim() ?? '';
 
-if (!web3FormsKey || web3FormsKey === '') {
+if (import.meta.env.PROD && !web3FormsKey) {
   console.warn(
-    '[ContactForm] PUBLIC_WEB3FORMS_KEY is missing. Form submissions to Web3Forms will fail.',
+    '[ContactForm] PUBLIC_WEB3FORMS_KEY is not set. Form submissions will be disabled in this build (injected via GitHub Secrets in production).',
   );
 }
 ---

@@ -7,6 +7,7 @@ Source code for [www.sanchezpizarro.com](https://www.sanchezpizarro.com) — per
 - **Internationalization (i18n):** Full English (`en`, default) and Spanish (`es`) support with localized routes, `hreflang` alternates, and type-safe translation dictionaries.
 - **Technical Blog:** Powered by Astro Content Collections (`Markdown` / `MDX`) with Zod frontmatter validation, `draft` support, automatic reading-time calculation, and localized RSS feeds (`/rss.xml` and `/es/rss.xml`).
 - **SEO & Metadata:** Canonical URLs, sitemap (`/sitemap-index.xml`), `robots.txt`, Open Graph tags with a `1200×630` fallback image (`public/og-default.jpg`), Twitter `summary_large_image` cards, and JSON-LD structured data.
+- **Analytics:** Google Analytics 4 integrated with Astro's `ClientRouter` via `astro:page-load`, enabled exclusively in production builds.
 - **Contact Form:** Integrated with [Web3Forms](https://web3forms.com/), progressively enhanced to remain functional without JavaScript.
 - **Automated Quality Gates:** CI/CD pipelines via GitHub Actions running Prettier, ESLint, Astro/TypeScript typechecks, and production builds before deploying to GitHub Pages.
 
@@ -17,23 +18,34 @@ Source code for [www.sanchezpizarro.com](https://www.sanchezpizarro.com) — per
 
 ## Getting Started
 
+No `.env` file is required for local development.
+
 1. Install dependencies:
 
    ```bash
    npm ci
    ```
 
-2. Create a `.env` file in the project root (optional for local development and builds; required for the contact form to submit):
-
-   ```env
-   PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key
-   ```
-
-3. Start the local development server at `http://localhost:4321`:
+2. Start the local development server at `http://localhost:4321`:
 
    ```bash
    npm run dev
    ```
+
+## Environment Variables
+
+This project does not use a local `.env` file. All environment variables are stored as **GitHub Actions Secrets** and injected exclusively during production deployments in `.github/workflows/astro.yml`:
+
+| Variable                   | Purpose                                                                                                                                   |
+| :------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_WEB3FORMS_KEY`     | Web3Forms access key for the contact form. When unset (local dev / PR checks), submissions fall back gracefully to the direct email link. |
+| `PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID. When unset (local dev / PR checks), the analytics scripts are omitted from the build.                  |
+
+If you ever need to test one of these integrations locally without creating a `.env` file, pass it inline when starting Astro:
+
+```bash
+PUBLIC_WEB3FORMS_KEY=your_key npm run dev
+```
 
 ## Commands
 
@@ -92,5 +104,5 @@ draft: false # optional (defaults to false)
 
 ## CI/CD & Deployment
 
-- **Pull Requests (`ci.yml`):** Any PR targeting `master` runs `npm ci`, `npm run check`, and `npm run build`.
-- **Production (`astro.yml`):** Pushes to `master` (or manual workflow dispatches) verify `npm run check`, build the static bundle with `PUBLIC_WEB3FORMS_KEY` from GitHub Secrets, and deploy to GitHub Pages.
+- **Pull Requests (`ci.yml`):** Any PR targeting `master` runs `npm ci`, `npm run check`, and `npm run build` without injecting production secrets.
+- **Production (`astro.yml`):** Pushes to `master` (or manual workflow dispatches) verify `npm run check`, build the static bundle with `PUBLIC_WEB3FORMS_KEY` and `PUBLIC_GA_MEASUREMENT_ID` from GitHub Secrets, and deploy to GitHub Pages.
