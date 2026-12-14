@@ -310,6 +310,7 @@ export const es = {
   sql: 'SQL',
   sqlTKey:
     'Nivel avanzado en el diseño de esquemas relacionales, consultas complejas, joins, subconsultas, optimización de índices, procedimientos almacenados e integridad referencial en entornos de producción transaccionales.',
+  ssh: 'SSH',
   sshTKey:
     'Administración remota segura de servidores, configuración de claves públicas/privadas, despliegues por túneles cifrados y ejecución fluida de comandos a nivel de sistema operativo en entornos de producción.',
   swagger: 'Swagger',

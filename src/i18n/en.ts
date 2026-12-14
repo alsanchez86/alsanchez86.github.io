@@ -308,6 +308,7 @@ export const en = {
   sql: 'SQL',
   sqlTKey:
     'Advanced proficiency in relational schema design, complex queries, joins, subqueries, index optimization, stored procedures, and referential integrity in transactional production environments.',
+  ssh: 'SSH',
   sshTKey:
     'Secure remote server administration, public/private key configuration, deployments over encrypted tunnels, and command-line administration in production environments.',
   swagger: 'Swagger',

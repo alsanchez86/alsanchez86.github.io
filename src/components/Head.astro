@@ -19,6 +19,11 @@ export interface Props {
   structuredData?: Record<string, unknown>;
 }
 
+const DEFAULT_OG_IMAGE = {
+  src: '/og-default.jpg',
+  width: 1200,
+  height: 630,
+} as const;
 const {
   title,
   description,
@@ -34,7 +39,8 @@ const { t, locale } = Astro.locals;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const cleanPath = getCleanPath(Astro.url.pathname);
 const rssUrl = new URL(getRssUrl(locale), Astro.site);
-const imageUrl = image ? new URL(image.src, Astro.site) : undefined;
+const resolvedImage = image ?? DEFAULT_OG_IMAGE;
+const imageUrl = new URL(resolvedImage.src, Astro.site);
 const alternateLocales = Object.values(Locale).filter((l) => l !== locale);
 const safeStructuredData = structuredData
   ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
@@ -99,14 +105,10 @@ const safeStructuredData = structuredData
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-
-{image && imageUrl && (
-  <>
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content={String(image.width)} />
-    <meta property="og:image:height" content={String(image.height)} />
-  </>
-)}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(resolvedImage.width)} />
+<meta property="og:image:height" content={String(resolvedImage.height)} />
+<meta property="og:image:alt" content={title} />
 
 {type === 'article' && publishedTime && (
   <meta
@@ -123,11 +125,9 @@ const safeStructuredData = structuredData
   tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
 <!-- Twitter -->
-<meta
-  name="twitter:card"
-  content={imageUrl ? 'summary_large_image' : 'summary'}
-/>
-{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={title} />
 
 <!-- JSON-LD Structured Data -->
 {safeStructuredData && (
