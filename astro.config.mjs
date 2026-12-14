@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { astroExpressiveCode } from 'astro-expressive-code';
 import { defineConfig, fontProviders } from 'astro/config';
-import { Locale, LocaleTag } from '@/i18n/consts';
+import { Locale, LocaleTag } from '@/constants/i18n';
 
 // https://astro.build/config
 export default defineConfig({

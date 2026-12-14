@@ -13,7 +13,7 @@ type OverlappingKeys<T extends Record<string, Record<string, string>>> = {
 
 declare namespace App {
   interface Locals {
-    locale: import('@/i18n/consts').Locale;
+    locale: import('@/constants/i18n').Locale;
     t: ReturnType<typeof import('@utils/i18n').useTranslations>;
   }
 }

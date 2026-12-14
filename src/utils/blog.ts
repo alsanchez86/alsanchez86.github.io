@@ -1,4 +1,4 @@
-import { Locale, defaultLocale } from '@/i18n/consts';
+import { Locale, defaultLocale } from '@/constants/i18n';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 /**

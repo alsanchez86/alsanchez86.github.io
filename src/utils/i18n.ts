@@ -1,4 +1,4 @@
-import { Locale, defaultLocale, Translation } from '@/i18n/consts';
+import { Locale, defaultLocale, Translation } from '@/constants/i18n';
 import type { TFunction, TKey } from '@/types/i18n';
 
 /**

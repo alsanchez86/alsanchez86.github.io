@@ -1,7 +1,7 @@
 import type { APIContext } from 'astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import rss from '@astrojs/rss';
-import { LocaleTag, type Locale } from '@i18n/consts';
+import { LocaleTag, type Locale } from '@/constants/i18n';
 import { getTranslation } from '@utils/i18n';
 import { getPublishedPosts } from '@utils/blog';
 
