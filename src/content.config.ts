@@ -1,9 +1,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { Skill, type SkillKey } from '@/constants/skill';
+import { Skill, type SkillValue } from '@/constants/skill';
 
-const skills = Object.keys(Skill) as Array<SkillKey>;
+const skills = Object.values(Skill) as [SkillValue, ...Array<SkillValue>];
+
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
   schema: ({ image }) =>

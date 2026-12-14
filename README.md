@@ -1,13 +1,5 @@
 Code for https://www.sanchezpizarro.com. Static web page created with Astro.
 
-## Prerequisites
-
-TODO
-
-## Dependencies
-
-TODO
-
 ## 🚀 Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
