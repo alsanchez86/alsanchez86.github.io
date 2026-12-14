@@ -158,6 +158,10 @@ h2.section-title {
   }
 }
 
+.expressive-code {
+  margin-bottom: $spacer;
+}
+
 @include media-breakpoint-down(lg) {
   h2.section-title {
     margin-bottom: $spacer * 0.5;

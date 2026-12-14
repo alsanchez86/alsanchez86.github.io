@@ -1,6 +1,7 @@
 // @ts-check
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { astroExpressiveCode } from 'astro-expressive-code';
 import { defineConfig, fontProviders } from 'astro/config';
 import { Locale, LocaleTag } from '@/i18n/consts';
 
@@ -8,6 +9,17 @@ import { Locale, LocaleTag } from '@/i18n/consts';
 export default defineConfig({
   site: 'https://www.sanchezpizarro.com',
   integrations: [
+    astroExpressiveCode({
+      themes: ['nord'],
+      emitExternalStylesheet: false,
+      styleOverrides: {
+        borderRadius: '0.5rem',
+        codeFontSize: '0.75rem',
+        frames: {
+          shadowColor: 'transparent',
+        },
+      },
+    }),
     mdx(),
     sitemap({
       i18n: {
