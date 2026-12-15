@@ -24,6 +24,7 @@ export type SkillCategoryValue = ValuesFromConst<SkillCategory>;
  */
 export const SkillsByCategory = {
   [SkillCategory.Language]: {
+    Spanish: 'spanish',
     English: 'english',
   },
   [SkillCategory.Frontend]: {

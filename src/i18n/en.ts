@@ -3,6 +3,7 @@ export const en = {
   adobeFlashActionscriptTKey:
     'Historical development of rich interactive experiences, custom multimedia players, and complete e-learning platforms through Object-Oriented Programming based on the ECMAScript standard.',
   agileMethodologies: 'Agile Methodologies',
+  aiAgents: 'AI Agents',
   aiAgentsTKey:
     'Design and deployment of autonomous AI agents. Structuring of tool-calling capabilities, context retention, and multi-step reasoning loops to automate complex web tasks.',
   analyticsGtmDtm: 'Analytics (GTM, DTM)',
@@ -44,6 +45,7 @@ export const en = {
   cccHackathonDate: 'April 2026',
   cccHackathonDescription:
     '<p>Awarded the <strong>Most Business Focused</strong> prize in 2026 at the <strong>Copyright Clearance Center</strong> hackathon, competing against 10 international teams from the US, Ukraine, the UK, and Spain, after leading the end-to-end development of an AI agent for task automation on corporate web platforms using WebMCP protocols.</p>',
+  cccHackathonTitle: 'Most Business Focused – CCC Hackathon',
   cccPosition: 'Senior Frontend Architect and Team Leader',
   coffeescript: 'CoffeeScript',
   coffeescriptTKey:
@@ -92,7 +94,7 @@ export const en = {
   educationLocation1: 'CEA. Confederation of Employers of Andalusia',
   educationLocation2: 'I.E.S. Torre de los Herberos',
   educationName0: 'Web Development, Computer Science',
-  educationName1: 'Graphic Design',
+  educationName1: 'Graphic Design and Desktop Publishing',
   educationName2:
     'Higher Technician in Telecommunications and Computer Systems',
   educationTitle: 'Education',
@@ -189,7 +191,6 @@ export const en = {
   konvaTKey:
     'Advanced proficiency with the HTML5 Canvas API to build high-performance interactive graphics and animations, working directly with node hierarchies, layered rendering, user events, and vector drawing.',
   lang: 'en',
-  language: 'Languages',
   languages: 'Languages',
   lean: 'Lean',
   leanTKey:
@@ -200,6 +201,7 @@ export const en = {
   linux: 'Linux',
   linuxTKey:
     'Hands-on use and administration of UNIX-based systems, automation through Shell scripting (Bash), server management, deployment environment configuration, and fluent command-line tooling.',
+  llms: 'LLMs',
   llmsTKey:
     'Integration and prompting of Large Language Models. Context window optimization, prompt engineering, and API integration to embed natural language processing capabilities into applications.',
   macos: 'macOS',
@@ -303,6 +305,7 @@ export const en = {
   softwareArchitecture: 'Software Architecture',
   softwareArchitectureTKey:
     'Design of scalable and maintainable software systems. Definition of structural guidelines, technology stack selection, and integration patterns to support critical business requirements.',
+  spanish: 'Spanish (Native)',
   spanishTKey:
     'Native proficiency, encompassing complete command of the language for both technical communication and everyday discourse.',
   sql: 'SQL',
@@ -335,11 +338,14 @@ export const en = {
   typescript: 'TypeScript',
   typescriptTKey:
     'Advanced proficiency focused on strict typing, generics, utility types, scalable interfaces, and decorators. Designing large-scale architectures that guarantee robustness, type safety, and safe refactoring.',
+  ui: 'UI',
   uiTKey:
     'Creation of visually engaging interfaces. Implementation of design systems, typography, color theory, and responsive layouts to ensure aesthetic consistency and accessibility.',
+  ux: 'UX',
   uxTKey:
     'User-centered design approach. Analysis of user journeys, wireframing, and usability testing to craft intuitive and frictionless digital experiences.',
   versionsManagers: 'Version Control',
+  wcag: 'WCAG',
   wcagTKey:
     'Strict adherence to Web Content Accessibility Guidelines. Implementation of ARIA roles, keyboard navigation, and contrast optimization to build inclusive applications for all users.',
   webmcp: 'WebMCP',

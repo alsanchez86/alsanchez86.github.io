@@ -5,6 +5,7 @@ export const es = {
   adobeFlashActionscriptTKey:
     'Desarrollo histórico de experiencias ricas interactivas, reproductores multimedia personalizados y plataformas e-learning completas mediante programación orientada a objetos basada en el estándar ECMAScript.',
   agileMethodologies: 'Metodologías ágiles',
+  aiAgents: 'Agentes de IA',
   aiAgentsTKey:
     'Diseño y despliegue de agentes de IA autónomos. Estructuración de capacidades de tool-calling, retención de contexto y ciclos de razonamiento multipaso para automatizar tareas web complejas.',
   analyticsGtmDtm: 'Analítica (GTM, DTM)',
@@ -46,6 +47,7 @@ export const es = {
   cccHackathonDate: 'Abril 2026',
   cccHackathonDescription:
     '<p>Galardonado con el premio <strong>Most Business Focused</strong> en 2026 en el hackathon de <strong>Copyright Clearance Center</strong>, compitiendo contra 10 equipos internacionales de países como EE. UU., Ucrania, Reino Unido y España, tras liderar el desarrollo integral de un agente de IA para la automatización de tareas en plataformas web corporativas mediante protocolos WebMCP.</p>',
+  cccHackathonTitle: 'Most Business Focused – Hackathon CCC',
   cccPosition: 'Senior Frontend Architect y Líder de Equipo',
   coffeescript: 'CoffeeScript',
   coffeescriptTKey:
@@ -191,7 +193,6 @@ export const es = {
   konvaTKey:
     'Capacidad avanzada en el uso de la API de Canvas HTML5 para construir gráficos y animaciones interactivas de alto rendimiento. Trabajo directo sobre jerarquías de nodos, capas superpuestas, eventos de usuario y dibujo vectorial.',
   lang: 'es',
-  language: 'Idiomas',
   languages: 'Idiomas',
   lean: 'Lean',
   leanTKey:
@@ -202,6 +203,7 @@ export const es = {
   linux: 'Linux',
   linuxTKey:
     'Uso nativo y administración de sistemas basados en UNIX, automatización mediante Shell scripting (Bash), gestión de servidores, configuración de entornos de despliegue y manejo fluido de herramientas de línea de comandos.',
+  llms: 'LLMs',
   llmsTKey:
     'Integración y prompting de Grandes Modelos de Lenguaje. Optimización de ventanas de contexto, prompt engineering y uso de APIs para incorporar capacidades de procesamiento de lenguaje natural en aplicaciones.',
   macos: 'macOS',
@@ -305,6 +307,7 @@ export const es = {
   softwareArchitecture: 'Arquitectura de software',
   softwareArchitectureTKey:
     'Diseño de sistemas de software escalables y mantenibles. Definición de directrices estructurales, selección de stack tecnológico y patrones de integración para soportar requisitos de negocio críticos.',
+  spanish: 'Español (nativo)',
   spanishTKey:
     'Competencia nativa, abarcando el dominio completo del idioma tanto para la comunicación técnica profesional como para el discurso cotidiano.',
   sql: 'SQL',
@@ -337,11 +340,14 @@ export const es = {
   typescript: 'TypeScript',
   typescriptTKey:
     'Nivel avanzado enfocado en tipado estricto, genéricos, utility types, interfaces escalables y decoradores. Capacidad para diseñar arquitecturas de gran escala garantizando la solidez, seguridad de tipos y facilidad de refactorización.',
+  ui: 'UI',
   uiTKey:
     'Creación de interfaces visualmente atractivas. Implementación de sistemas de diseño, tipografía, teoría del color y layouts responsivos para asegurar coherencia estética y accesibilidad.',
+  ux: 'UX',
   uxTKey:
     'Enfoque de diseño centrado en el usuario. Análisis de user journeys, wireframing y pruebas de usabilidad para crear experiencias digitales intuitivas y sin fricciones.',
   versionsManagers: 'Control de versiones',
+  wcag: 'WCAG',
   wcagTKey:
     'Cumplimiento estricto de las Pautas de Accesibilidad al Contenido en la Web. Implementación de roles ARIA, navegación por teclado y optimización de contraste para construir aplicaciones inclusivas.',
   webmcp: 'WebMCP',
