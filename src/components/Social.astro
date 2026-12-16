@@ -5,7 +5,8 @@ interface Props {
   showPopovers?: boolean;
 }
 
-const { t } = Astro.locals;
+const { locale, t } = Astro.locals;
+const downloadCVHref = `/angel-sanchez-cv-${locale}.pdf`;
 const { showPopovers = true } = Astro.props;
 const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
   return showPopovers
@@ -13,6 +14,7 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
         'data-bs-toggle': 'popover',
         'data-bs-content': content,
         'data-bs-placement': 'top',
+        'data-bs-trigger': 'hover',
       }
     : {};
 };
@@ -21,11 +23,12 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
 <ul class="social list-group list-group-horizontal justify-content-center">
   <li class="list-group-item">
     <a
-      href="/cv-angel-sanchez.pdf"
+      class="link-important"
+      href={downloadCVHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t('downloadCv')}
-      {...getPopoverAttrs(t('downloadCv'))}
+      aria-label={t('downloadCV')}
+      {...getPopoverAttrs(t('downloadCV'))}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -46,8 +49,8 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
       href="https://www.linkedin.com/in/sanchezpizarro/"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Linkedin"
-      {...getPopoverAttrs('Linkedin')}
+      aria-label="Linkedin: sanchezpizarro"
+      {...getPopoverAttrs('Linkedin: sanchezpizarro')}
     >
       <svg
         aria-hidden="true"
@@ -67,8 +70,8 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
     <a
       class="contact-link d-inline-flex align-items-center text-nowrap"
       href="mailto:sanchezpizarro86@gmail.com"
-      aria-label="sanchezpizarro86@gmail.com"
-      {...getPopoverAttrs('sanchezpizarro86@gmail.com')}
+      aria-label="Mail to: sanchezpizarro86@gmail.com"
+      {...getPopoverAttrs('Mail to: sanchezpizarro86@gmail.com')}
     >
       <svg
         aria-hidden="true"
@@ -90,8 +93,8 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
       href="https://github.com/alsanchez86"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="alsanchez86"
-      {...getPopoverAttrs('alsanchez86')}
+      aria-label="Github: alsanchez86"
+      {...getPopoverAttrs('Github: alsanchez86')}
     >
       <svg
         aria-hidden="true"
@@ -113,8 +116,8 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
       href="https://x.com/_sanchezpizarro"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="@_sanchezpizarro"
-      {...getPopoverAttrs('@_sanchezpizarro')}
+      aria-label="X: @_sanchezpizarro"
+      {...getPopoverAttrs('X: @_sanchezpizarro')}
     >
       <svg
         aria-hidden="true"
