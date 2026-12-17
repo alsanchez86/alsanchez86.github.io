@@ -32,8 +32,9 @@ button,
 .badge {
   color: $body-color;
   background-color: $gray-300;
+  transition: $transition-base;
 
-  &[data-has-popover] {
+  &[data-bs-toggle='popover'] {
     cursor: pointer;
 
     &:focus-visible {
@@ -47,6 +48,14 @@ button,
         background-color: $secondary;
       }
     }
+  }
+
+  svg {
+    width: 0.8rem;
+    height: 0.8rem;
+    flex-shrink: 0;
+    fill: currentColor;
+    display: block;
   }
 }
 

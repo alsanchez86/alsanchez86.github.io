@@ -23,13 +23,4 @@ export class SkillCategoryModel<K extends SkillCategoryValue> {
     this.type = type;
     this.skillItems = skillItems.map((item) => new SkillItemModel(item));
   }
-
-  /**
-   * Returns only skill item models marked as important.
-   *
-   * @returns A filtered array of important SkillItemModel instances.
-   */
-  getImportant(): Array<SkillItemModel<SkillsOf<K>>> {
-    return this.skillItems.filter((item) => item.isImportant);
-  }
 }

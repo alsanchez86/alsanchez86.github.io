@@ -4,43 +4,31 @@ import type { SkillItemModel } from '@/models/skill-item';
 
 interface Props {
   skill: SkillItemModel;
+  index?: number;
 }
 
 const { t } = Astro.locals;
-const { skill } = Astro.props;
+const { skill, index = 0 } = Astro.props;
 const skillName = getTranslation(t, skill.nameTKey);
 ---
 
-<article
-  class:list={[
-    'progress-item',
-    { 'progress-item-is-important': skill.isImportant },
-  ]}
+<span
+  tabindex="0"
+  class:list={['badge skill-badge d-inline-flex align-items-center gap-2']}
+  style={`--i: ${index}`}
+  data-bs-toggle="popover"
+  data-bs-trigger="hover focus"
+  data-bs-placement="top"
+  data-bs-title={skillName}
+  data-bs-content={getTranslation(t, skill.descriptionTKey)}
 >
-  <div class="progress-header">
-    {skill.icon && (
-      <span class="progress-icon" aria-hidden="true" set:html={skill.icon} />
-    )}
+  {skill.icon && (
+    <span
+      class="skill-badge-icon d-inline-flex align-items-center"
+      aria-hidden="true"
+      set:html={skill.icon}
+    />
+  )}
 
-    <header class="progress-name">{skillName}</header>
-  </div>
-
-  <div class="progress">
-    <div
-      class="progress-bar"
-      role="progressbar"
-      tabindex="0"
-      aria-label={skillName}
-      aria-valuenow={skill.value}
-      aria-valuemin="0"
-      aria-valuemax="100"
-      style={`width: ${skill.value}%`}
-      data-bs-toggle="popover"
-      data-bs-title={skillName}
-      data-bs-content={getTranslation(t, skill.descriptionTKey)}
-      data-bs-custom-class={skill.isImportant ? 'popover-primary' : undefined}
-    >
-      <small class="progress-value">{skill.value}</small>
-    </div>
-  </div>
-</article>
+  <span class="skill-badge-name">{skillName}</span>
+</span>

@@ -41,10 +41,10 @@ const pageDescription = description ?? t('metaDescription');
   import { Popover } from 'bootstrap';
 
   const POPOVER_SELECTOR = '[data-bs-toggle="popover"]'; // CSS selector for elements that trigger a Bootstrap popover.
-  const BATCH_SELECTOR = '.skill-item-batch'; // CSS selector for containers holding staggered skill badges.
+  const BATCH_SELECTOR = '.skill-item-badge-batch'; // CSS selector for containers holding staggered skill badges.
   const popoverOptions: ConstructorParameters<typeof Popover>[1] = {
     trigger: 'hover focus',
-    offset: [0, 15],
+    offset: [0, 12],
     container: 'body',
   }; // Default configuration options for Bootstrap popover instances.
   const desktopQuery = window.matchMedia('(min-width: 768px)'); // Media query matching Bootstrap's `md` breakpoint (desktop viewports).

@@ -29,11 +29,6 @@ const popoverAttrs: HTMLAttributes<'span'> =
     : {};
 ---
 
-<span
-  class="badge"
-  style={{ '--badge-index': index }}
-  data-has-popover={hasPopover && popoverContent ? '' : undefined}
-  {...popoverAttrs}
->
+<span class="badge" style={{ '--badge-index': index }} {...popoverAttrs}>
   {skillName}
 </span>

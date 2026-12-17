@@ -1,4 +1,4 @@
-.skill-item-batch {
+.skill-item-badge-batch {
   display: flex;
   flex-wrap: wrap;
   gap: $spacer * 0.25;
@@ -24,7 +24,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-item-batch {
+  .skill-item-badge-batch {
     .badge {
       opacity: 1;
       transform: none;
@@ -35,7 +35,7 @@
 }
 
 @include media-breakpoint-down(md) {
-  .skill-item-batch {
+  .skill-item-badge-batch {
     margin-bottom: 1rem;
   }
 }

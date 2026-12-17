@@ -5,7 +5,6 @@ export interface SkillItem<Name = SkillValue> {
   name: Name;
   value?: number;
   icon?: string;
-  isImportant?: boolean;
 }
 
 /**
@@ -16,7 +15,6 @@ export class SkillItemModel<Name = SkillValue> {
   public readonly name: Name;
   public readonly value?: number;
   public readonly icon?: string;
-  public readonly isImportant?: boolean;
 
   /**
    * Creates an instance of SkillItemModel.
@@ -25,13 +23,11 @@ export class SkillItemModel<Name = SkillValue> {
    * @param {Name} param0.name
    * @param {number} param0.value
    * @param {string} param0.icon
-   * @param {boolean} [param0.isImportant=false]
    */
-  constructor({ name, value, icon, isImportant = false }: SkillItem<Name>) {
+  constructor({ name, value, icon }: SkillItem<Name>) {
     this.name = name;
     this.value = value ?? 0;
     this.icon = icon ?? '';
-    this.isImportant = isImportant ?? false;
   }
 
   /**
@@ -49,6 +45,6 @@ export class SkillItemModel<Name = SkillValue> {
    * @type {TKey}
    */
   get descriptionTKey() {
-    return `${this.name}TKey` as TKey;
+    return `${this.name}Description` as TKey;
   }
 }
