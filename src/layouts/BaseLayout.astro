@@ -75,7 +75,7 @@ const pageDescription = description ?? t('metaDescription');
    * Assigns reading-order stagger indices to badges and reveals each batch
    * sequentially as it enters the viewport, cleaning up the observer on swap.
    */
-  function initSkillBatches() {
+  function animateSkillBatches() {
     const batches = document.querySelectorAll<HTMLElement>(BATCH_SELECTOR);
 
     if (batches.length > 0) {
@@ -117,7 +117,7 @@ const pageDescription = description ?? t('metaDescription');
    */
   function onPageLoad() {
     syncPopovers();
-    initSkillBatches();
+    animateSkillBatches();
   }
 
   desktopQuery.addEventListener('change', syncPopovers);
