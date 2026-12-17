@@ -56,6 +56,14 @@ const structuredData = {
 >
   <article id="post" class="section-wrapper">
     <div class="container container-narrow">
+      <div class="post-metadata">
+        <small>
+          <Date date={pubDate} />
+        </small>
+        &nbsp;|&nbsp;
+        <a href={structuredData.author.url}>{structuredData.author.name}</a>
+      </div>
+
       {image && (
         <Image
           class="spacer"
@@ -65,10 +73,6 @@ const structuredData = {
           fetchpriority="high"
         />
       )}
-
-      <p>
-        <Date date={pubDate} />
-      </p>
 
       <header>
         <h1>{title}</h1>
