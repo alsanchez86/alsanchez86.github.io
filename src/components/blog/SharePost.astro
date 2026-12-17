@@ -1,0 +1,127 @@
+---
+import { getTranslation } from '@utils/i18n';
+
+interface Props {
+  title: string;
+  url?: string;
+}
+
+const { t } = Astro.locals;
+const { title, url = Astro.url.href } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+const twitterUrl = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+const mailUrl = `mailto:?subject=${encodedTitle}&body=${encodedUrl}`;
+
+const linkedInLabel = getTranslation(t, 'shareLinkedIn');
+const twitterLabel = getTranslation(t, 'shareTwitter');
+const emailLabel = getTranslation(t, 'shareEmail');
+---
+
+<aside class="share-post d-flex flex-wrap align-items-center justify-content-end gap-2">
+  <a
+    href={linkedInUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-sm d-inline-flex align-items-center gap-2"
+    aria-label={linkedInLabel}
+    data-bs-toggle="popover"
+    data-bs-trigger="hover focus"
+    data-bs-placement="top"
+    data-bs-content={linkedInLabel}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="14"
+      height="14"
+      fill="currentColor"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
+      <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+    </svg>
+  </a>
+
+  <a
+    href={twitterUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-sm d-inline-flex align-items-center gap-2"
+    aria-label={twitterLabel}
+    data-bs-toggle="popover"
+    data-bs-trigger="hover focus"
+    data-bs-placement="top"
+    data-bs-content={twitterLabel}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="14"
+      height="14"
+      fill="currentColor"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
+      <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+    </svg>
+  </a>
+
+  <a
+    href={mailUrl}
+    class="btn btn-sm d-inline-flex align-items-center gap-2"
+    aria-label={emailLabel}
+    data-bs-toggle="popover"
+    data-bs-trigger="hover focus"
+    data-bs-placement="top"
+    data-bs-content={emailLabel}
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="14"
+      height="14"
+      fill="currentColor"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
+      <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
+    </svg>
+  </a>
+
+  <button
+    type="button"
+    class="btn btn-sm d-inline-flex align-items-center gap-2 copy-url-btn"
+    data-url={url}
+    data-copied-label={getTranslation(t, 'shareCopied')}
+    data-default-label={getTranslation(t, 'shareCopyUrl')}
+  >
+    <span class="copy-url-text">{getTranslation(t, 'shareCopyUrl')}</span>
+  </button>
+</aside>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>('.copy-url-btn')
+    .forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const textEl = btn.querySelector('.copy-url-text');
+        const defaultLabel = btn.dataset.defaultLabel ?? 'Copy URL';
+        const copiedLabel = btn.dataset.copiedLabel ?? 'Copied!';
+
+        await navigator.clipboard.writeText(window.location.href);
+
+        btn.classList.add('active');
+
+        if (textEl) {
+          textEl.textContent = copiedLabel;
+        }
+
+        setTimeout(() => {
+          btn.classList.remove('active');
+
+          if (textEl) {
+            textEl.textContent = defaultLabel;
+          }
+        }, 1000);
+      });
+    });
+</script>

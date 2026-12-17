@@ -2,7 +2,7 @@ export const en = {
   agileAndJira: 'Agile (Scrum / Lean) & Jira',
   agileAndJiraDescription:
     'Cross-functional adoption of Scrum and Lean methodologies using Jira for sprint planning, backlog prioritization, board configuration, workflow optimization, and iterative value delivery.',
-  analyticsGtmDtm: 'Analytics (GTM, DTM)',
+  analyticsGtmDtm: 'Analytics (GA4, GTM, DTM)',
   analyticsGtmDtmDescription:
     'Technical implementation and strategic configuration of web analytics for e-commerce and high-traffic portals through the structured injection of data layers, tags, variables, and custom triggers.',
   angularAndAngularjs: 'Angular / AngularJS',
@@ -20,7 +20,7 @@ export const en = {
   barcelona: 'Barcelona, Spain',
   betixDate: 'August 2017 – December 2019',
   betixDescription:
-    '<p>Senior Frontend Developer building massive-traffic e-commerce ticketing web platforms for top-tier clients including <strong>FC Barcelona</strong>, <strong>Real Madrid</strong>, <strong>Atlético de Madrid</strong>, and <strong>El Corte Inglés</strong>, using technologies such as React, TypeScript, and AngularJS.</p><p>Created advanced interactive experiences with custom JavaScript libraries to render 360° 3D views of stadiums and venues, alongside internal task automation tools built with Node.js, Shell scripting, and Python (Cinema 4D).</p><p>Led the Web Analytics (GTM, DTM) strategy, performance testing, and continuous optimization to ensure high availability and a seamless user experience during massive traffic peaks.</p>',
+    '<p>Senior Frontend Developer building massive-traffic e-commerce ticketing web platforms for top-tier clients including <strong>FC Barcelona</strong>, <strong>Real Madrid</strong>, <strong>Atlético de Madrid</strong>, and <strong>El Corte Inglés</strong>, using technologies such as React, TypeScript, and AngularJS.</p><p>Created advanced interactive experiences with custom JavaScript libraries to render 360° 3D views of stadiums and venues, alongside internal task automation tools built with Node.js, Shell scripting, and Python (Cinema 4D).</p><p>Led the Analytics (GA4, GTM, DTM) strategy, performance testing, and continuous optimization to ensure high availability and a seamless user experience during massive traffic peaks.</p>',
   betixPosition: 'Senior Frontend Developer',
   blogTitle: 'Blog',
   bootstrap: 'Bootstrap',
@@ -79,7 +79,7 @@ export const en = {
   ember: 'Ember (FastBoot SSR)',
   emberDescription:
     "Expert level in the framework's complete ecosystem. Deep understanding of advanced routing, services, adapters, Ember Data serializers, component lifecycle, and application of the convention-over-configuration philosophy. Implementation of Server-Side Rendering (SSR) for Ember.js applications.",
-  english: 'English (B2+)',
+  english: 'Professional Working Proficiency',
   englishDescription:
     'Professional working proficiency (B2+), enabling fluent communication in technical environments and effective participation in international teams.',
   eslintAndPrettier: 'ESLint & Prettier',
@@ -179,6 +179,11 @@ export const en = {
   rxjsDescription:
     'Integration of reactive programming for advanced client-side event handling and asynchronous data streams using observables, transformation operators, and cancellation strategies.',
   sevilla: 'Seville, Spain',
+  shareCopied: 'Copied!',
+  shareCopyUrl: 'Copy URL',
+  shareEmail: 'Share via email',
+  shareLinkedIn: 'Share on LinkedIn',
+  shareTwitter: 'Share on X',
   skillsTitle: 'Skills',
   softwareArchitecture: 'Software Architecture',
   softwareArchitectureDescription:

@@ -4,7 +4,7 @@ export const es = {
   agileAndJira: 'Agile (Scrum / Lean) y Jira',
   agileAndJiraDescription:
     'Adopción transversal de metodologías Scrum y Lean mediante Jira para la planificación de sprints, priorización del backlog, configuración de tableros, optimización de flujos y entrega iterativa de valor.',
-  analyticsGtmDtm: 'Analítica (GTM, DTM)',
+  analyticsGtmDtm: 'Analítica (GA4, GTM, DTM)',
   analyticsGtmDtmDescription:
     'Implementación técnica y configuración estratégica de analítica web orientada a e-commerce y portales de alto tráfico, mediante la inyección estructurada de data layers, etiquetas, variables y disparadores personalizados.',
   angularAndAngularjs: 'Angular / AngularJS',
@@ -22,7 +22,7 @@ export const es = {
   barcelona: 'Barcelona, España',
   betixDate: 'Agosto 2017 – Diciembre 2019',
   betixDescription:
-    '<p>Senior Frontend Developer en el desarrollo de plataformas web e-commerce de ticketing de tráfico masivo para clientes de primer nivel como el <strong>FC Barcelona</strong>, <strong>Real Madrid</strong>, <strong>Atlético de Madrid</strong> y <strong>El Corte Inglés</strong>, utilizando tecnologías como React, TypeScript y AngularJS.</p><p>Creación de experiencias interactivas avanzadas mediante librerías JavaScript a medida para la visualización de renderizados 3D en 360° de estadios y recintos, complementada con el desarrollo de herramientas internas de automatización con Node.js, Shell scripting y Python (Cinema 4D).</p><p>Responsable de la estrategia de Analítica Web (GTM, DTM), pruebas de rendimiento y optimización continua para garantizar la alta disponibilidad y una experiencia fluida durante grandes picos de tráfico.</p>',
+    '<p>Senior Frontend Developer en el desarrollo de plataformas web e-commerce de ticketing de tráfico masivo para clientes de primer nivel como el <strong>FC Barcelona</strong>, <strong>Real Madrid</strong>, <strong>Atlético de Madrid</strong> y <strong>El Corte Inglés</strong>, utilizando tecnologías como React, TypeScript y AngularJS.</p><p>Creación de experiencias interactivas avanzadas mediante librerías JavaScript a medida para la visualización de renderizados 3D en 360° de estadios y recintos, complementada con el desarrollo de herramientas internas de automatización con Node.js, Shell scripting y Python (Cinema 4D).</p><p>Responsable de la estrategia de Analítica Web (GA4, GTM, DTM), pruebas de rendimiento y optimización continua para garantizar la alta disponibilidad y una experiencia fluida durante grandes picos de tráfico.</p>',
   betixPosition: 'Senior Frontend Developer',
   blogTitle: 'Blog',
   bootstrap: 'Bootstrap',
@@ -81,7 +81,7 @@ export const es = {
   ember: 'Ember (FastBoot SSR)',
   emberDescription:
     'Nivel experto en el ecosistema completo del framework. Profundo conocimiento en enrutamiento avanzado, servicios, adaptadores, serializadores de Ember Data, ciclo de vida de componentes y aplicación de la convención sobre configuración. Implementación de Server-Side Rendering (SSR) con FastBoot.',
-  english: 'Inglés (B2+)',
+  english: 'Competencia profesional',
   englishDescription:
     'Competencia profesional (B2+), permitiendo una comunicación fluida en entornos técnicos y una participación activa en equipos internacionales.',
   eslintAndPrettier: 'ESLint y Prettier',
@@ -181,6 +181,11 @@ export const es = {
   rxjsDescription:
     'Integración de programación reactiva para el manejo avanzado de eventos y flujos de datos asíncronos en el cliente, empleando observables, operadores de transformación y estrategias de cancelación.',
   sevilla: 'Sevilla, España',
+  shareCopied: '¡Copiado!',
+  shareCopyUrl: 'Copiar URL',
+  shareEmail: 'Enviar por correo',
+  shareLinkedIn: 'Compartir en LinkedIn',
+  shareTwitter: 'Compartir en X',
   skillsTitle: 'Habilidades',
   softwareArchitecture: 'Arquitectura de software',
   softwareArchitectureDescription:
