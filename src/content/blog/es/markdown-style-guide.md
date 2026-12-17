@@ -5,7 +5,7 @@ pubDate: 'Jun 19 2024'
 skills:
   - javascript
   - typescript
-  - react
+  - reactAndNextjs
 draft: true
 ---
 
