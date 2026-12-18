@@ -36,6 +36,7 @@ export const experiences = [
         { name: Skill.Tailwind },
         { name: Skill.FunctionalProgramming },
         { name: Skill.Webmcp },
+        { name: Skill.AnalyticsGtmDtm },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Nodejs },
@@ -56,7 +57,6 @@ export const experiences = [
       ]),
       new SkillCategoryModel(SkillCategory.ArchitectureAndAgile, [
         { name: Skill.AgileAndJira },
-        { name: Skill.AnalyticsGtmDtm },
         { name: Skill.TechnicalDocumentation },
       ]),
     ],
@@ -118,6 +118,7 @@ export const experiences = [
         { name: Skill.Bootstrap },
         { name: Skill.D3 },
         { name: Skill.HtmlCssSass },
+        { name: Skill.AnalyticsGtmDtm },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Nodejs },
@@ -132,7 +133,6 @@ export const experiences = [
         { name: Skill.Webpack },
       ]),
       new SkillCategoryModel(SkillCategory.ArchitectureAndAgile, [
-        { name: Skill.AnalyticsGtmDtm },
         { name: Skill.AgileAndJira },
       ]),
     ],

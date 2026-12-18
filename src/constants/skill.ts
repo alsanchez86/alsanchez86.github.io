@@ -37,6 +37,7 @@ export const SkillsByCategory = {
     D3: 'd3',
     FunctionalProgramming: 'functionalProgramming',
     Webmcp: 'webmcp',
+    AnalyticsGtmDtm: 'analyticsGtmDtm',
   },
   [SkillCategory.BackendAndApis]: {
     Nodejs: 'nodejs',
@@ -72,7 +73,6 @@ export const SkillsByCategory = {
     SoftwareArchitecture: 'softwareArchitecture',
     TechnicalDocumentation: 'technicalDocumentation',
     AgileAndJira: 'agileAndJira',
-    AnalyticsGtmDtm: 'analyticsGtmDtm',
   },
 } as const satisfies Record<SkillCategoryValue, Record<string, string>>;
 
