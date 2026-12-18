@@ -10,7 +10,7 @@ export interface Award {
 export const awards = [
   {
     id: 'ccc-hackathon',
-    title: 'CCC Hackathon 2026: <small>Most Business Focused</small>',
+    title: 'cccHackathonTitle',
     date: 'cccHackathonDate',
     description: 'cccHackathonDescription',
   },
