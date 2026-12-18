@@ -13,31 +13,11 @@
     &:last-child {
       margin-bottom: 0;
     }
-
-    .skill-badge {
-      opacity: 0;
-    }
-
-    &.is-visible {
-      .skill-badge {
-        animation: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        animation-delay: calc(var(--i, 0) * 30ms);
-      }
-    }
   }
 }
 
 @include media-breakpoint-up(md) {
   .skills-grid {
     column-count: 2;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills-grid .skills-grid-item {
-    .skill-badge {
-      opacity: 1;
-      animation: none;
-    }
   }
 }
