@@ -20,14 +20,9 @@ const { t } = Astro.locals;
           <h4 class="text-compacted">{getTranslation(t, type)}</h4>
 
           <div class="d-flex flex-wrap gap-2">
-            {skillItems
-              .toSorted(
-                (firstSkill, secondSkill) =>
-                  (secondSkill.value ?? 0) - (firstSkill.value ?? 0),
-              )
-              .map((skill, index) => (
-                <Skill skill={skill} index={index} />
-              ))}
+            {skillItems.map((skill, index) => (
+              <Skill skill={skill} index={index} />
+            ))}
           </div>
         </div>
       ))}
