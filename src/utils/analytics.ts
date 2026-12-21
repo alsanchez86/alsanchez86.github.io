@@ -26,7 +26,7 @@ export function isGAReady(): boolean {
  */
 export function trackEvent<K extends keyof GAEventMap>(
   eventName: K,
-  params: GAEventMap[K],
+  params: GAEventMap[K] = {} as GAEventMap[K],
 ): void {
   if (isGAReady()) {
     window.gtag?.('event', eventName, {

@@ -143,11 +143,9 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
   trackEventClick('a[data-ga-view-cv]', 'view_cv', (element) => {
     const link = element instanceof HTMLAnchorElement ? element : null;
     const link_url = link?.href ?? '';
-    const locale = link?.hreflang || document.documentElement.lang;
 
     return {
       link_url,
-      locale,
     };
   });
 </script>

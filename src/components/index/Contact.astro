@@ -139,6 +139,8 @@ if (import.meta.env.PROD && !web3FormsKey) {
 </section>
 
 <script>
+  import { trackEvent } from '@utils/analytics';
+
   const MIN_SUBMIT_DELAY_MS = 2500;
   const FETCH_TIMEOUT_MS = 10000;
   const MAX_NAME_LENGTH = 100;
@@ -212,6 +214,9 @@ if (import.meta.env.PROD && !web3FormsKey) {
       if (!accessKey) {
         clearStatus();
         showStatus('error');
+        trackEvent('contact_form_error', {
+          error_reason: 'missing_access_key',
+        });
       } else if (isHumanSubmission) {
         await submitContactForm(formData);
       }
@@ -239,18 +244,28 @@ if (import.meta.env.PROD && !web3FormsKey) {
           body: JSON.stringify(payload),
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
-        const data = await response.json();
-        const isSuccess = response.ok && Boolean(data.success);
+        const data = await response.json().catch(() => null);
+        const isSuccess = response.ok && Boolean(data?.success);
 
         if (isSuccess) {
           showStatus('success');
+          trackEvent('contact_form_submit');
           form.reset();
           loadedAt = Date.now();
         } else {
           showStatus('error');
+          trackEvent('contact_form_error', {
+            error_reason: 'api_error',
+          });
         }
-      } catch {
+      } catch (error) {
+        const isTimeout =
+          error instanceof DOMException && error.name === 'TimeoutError';
+
         showStatus('error');
+        trackEvent('contact_form_error', {
+          error_reason: isTimeout ? 'timeout' : 'network_error',
+        });
       } finally {
         validateForm();
       }
