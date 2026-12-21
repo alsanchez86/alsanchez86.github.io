@@ -1,5 +1,5 @@
 ---
-import { isGAEnabled, PUBLIC_GA_MEASUREMENT_ID } from '@utils/analytics';
+import { IS_GA_ENABLED, PUBLIC_GA_MEASUREMENT_ID } from '@utils/analytics';
 
 // Display a warning message in the production environment in case I have forgotten to define PUBLIC_GA_MEASUREMENT_ID in the GitHub Actions secrets and variables.
 if (import.meta.env.PROD && !PUBLIC_GA_MEASUREMENT_ID) {
@@ -9,8 +9,9 @@ if (import.meta.env.PROD && !PUBLIC_GA_MEASUREMENT_ID) {
 }
 ---
 
-{isGAEnabled() && (
+{IS_GA_ENABLED && (
   <>
+    <!-- Google Analytics -->
     <script
       is:inline
       async

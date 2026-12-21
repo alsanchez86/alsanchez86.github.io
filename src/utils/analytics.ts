@@ -6,16 +6,16 @@ export const PUBLIC_GA_MEASUREMENT_ID =
 /**
  * Checks whether GA4 is configured and enabled for the current build.
  */
-export function isGAEnabled(): boolean {
-  return Boolean(import.meta.env.PROD && PUBLIC_GA_MEASUREMENT_ID);
-}
+export const IS_GA_ENABLED = Boolean(
+  import.meta.env.PROD && PUBLIC_GA_MEASUREMENT_ID,
+);
 
 /**
  * Checks whether GA4 is initialized in the browser and ready to send events.
  */
 export function isGAReady(): boolean {
   return (
-    isGAEnabled() &&
+    IS_GA_ENABLED &&
     typeof window !== 'undefined' &&
     typeof window.gtag === 'function'
   );
@@ -54,7 +54,7 @@ export function trackEventClick<K extends keyof GAEventMap>(
   eventName: K,
   getParams: (element: Element) => GAEventMap[K],
 ): void {
-  if (typeof document !== 'undefined' && isGAEnabled()) {
+  if (typeof document !== 'undefined' && IS_GA_ENABLED) {
     const handleInteraction = (event: Event) => {
       const element =
         event.target instanceof Element ? event.target.closest(selector) : null;
