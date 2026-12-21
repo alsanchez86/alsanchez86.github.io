@@ -11,8 +11,8 @@ body {
   height: 100%;
 }
 
-html {
-  scroll-behavior: smooth;
+html:root {
+  scroll-behavior: auto;
 }
 
 body {
@@ -179,5 +179,11 @@ h2.section-title {
 
   .section-wrapper {
     scroll-margin-top: $spacer * 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:root.smooth-scroll {
+    scroll-behavior: smooth;
   }
 }

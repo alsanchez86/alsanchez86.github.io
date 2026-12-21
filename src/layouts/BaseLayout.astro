@@ -42,6 +42,7 @@ const pageDescription = description ?? t('metaDescription');
 
   const POPOVER_SELECTOR = '[data-bs-toggle="popover"]'; // CSS selector for elements that trigger a Bootstrap popover.
   const BATCH_SELECTOR = '.skill-item-badge-batch'; // CSS selector for containers holding staggered skill badges.
+  const SMOOTH_SCROLL_CLASS = 'smooth-scroll'; // Class on <html> that enables smooth scrolling after initial load/swap.
   const popoverOptions: ConstructorParameters<typeof Popover>[1] = {
     trigger: 'hover focus',
     offset: [0, 12],
@@ -113,14 +114,36 @@ const pageDescription = description ?? t('metaDescription');
   }
 
   /**
-   * Initializes interactive UI behaviors after initial load or client-side navigation.
+   * Enables smooth scrolling after initial positioning and paint so in-page anchor clicks animate, aborting and resetting right before a page swap.
    */
-  function onPageLoad() {
-    syncPopovers();
-    animateSkillBatches();
+  function enableSmoothScroll() {
+    const controller = new AbortController();
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        controller.abort();
+        document.documentElement.classList.remove(SMOOTH_SCROLL_CLASS);
+      },
+      { once: true },
+    );
+
+    requestAnimationFrame(() => {
+      if (!controller.signal.aborted) {
+        requestAnimationFrame(() => {
+          if (!controller.signal.aborted) {
+            document.documentElement.classList.add(SMOOTH_SCROLL_CLASS);
+          }
+        });
+      }
+    });
   }
 
   desktopQuery.addEventListener('change', syncPopovers);
-  document.addEventListener('astro:page-load', onPageLoad);
+  document.addEventListener('astro:page-load', () => {
+    syncPopovers();
+    animateSkillBatches();
+    enableSmoothScroll();
+  });
   document.addEventListener('astro:before-swap', disposePopovers);
 </script>
