@@ -64,7 +64,6 @@ export const en = {
   docker: 'Docker',
   dockerDescription:
     'Agile deployment via service containerization, basic orchestration with Docker Compose, custom image creation, and environment isolation to standardize workflows from development to production.',
-  downloadCV: 'Download CV',
   educationLocation0: 'CEA. Confederation of Employers of Andalusia',
   educationLocation1: 'CEA. Confederation of Employers of Andalusia',
   educationLocation2: 'I.E.S. Torre de los Herberos',
@@ -79,7 +78,7 @@ export const en = {
   ember: 'Ember (FastBoot SSR)',
   emberDescription:
     "Expert level in the framework's complete ecosystem. Deep understanding of advanced routing, services, adapters, Ember Data serializers, component lifecycle, and application of the convention-over-configuration philosophy. Implementation of Server-Side Rendering (SSR) for Ember.js applications.",
-  english: 'Professional Working Proficiency',
+  english: 'English (Professional Working Proficiency)',
   englishDescription:
     'Professional working proficiency (B2+), enabling fluent communication in technical environments and effective participation in international teams.',
   eslintAndPrettier: 'ESLint & Prettier',
@@ -210,6 +209,7 @@ export const en = {
   typescript: 'TypeScript',
   typescriptDescription:
     'Advanced proficiency focused on strict typing, generics, utility types, scalable interfaces, and decorators. Designing large-scale architectures that guarantee robustness, type safety, and safe refactoring.',
+  viewCV: 'View CV',
   webmcp: 'WebMCP',
   webmcpDescription:
     'Integration of the Model Context Protocol (MCP) for AI agents in web ecosystems. Tool design, execution pipelines, context exchange, and agentic task automation across web platforms.',

@@ -66,7 +66,6 @@ export const es = {
   docker: 'Docker',
   dockerDescription:
     'Despliegue ágil mediante la contenedorización de servicios, orquestación básica con Docker Compose, creación de imágenes personalizadas y aislamiento de entornos para homogeneizar el flujo desde desarrollo hasta producción.',
-  downloadCV: 'Descargar CV',
   educationLocation0: 'CEA. Confederación de Empresarios de Andalucía',
   educationLocation1: 'CEA. Confederación de Empresarios de Andalucía',
   educationLocation2: 'I.E.S. Torre de los Herberos',
@@ -81,7 +80,7 @@ export const es = {
   ember: 'Ember (FastBoot SSR)',
   emberDescription:
     'Nivel experto en el ecosistema completo del framework. Profundo conocimiento en enrutamiento avanzado, servicios, adaptadores, serializadores de Ember Data, ciclo de vida de componentes y aplicación de la convención sobre configuración. Implementación de Server-Side Rendering (SSR) con FastBoot.',
-  english: 'Competencia profesional',
+  english: 'Inglés (Competencia profesional)',
   englishDescription:
     'Competencia profesional (B2+), permitiendo una comunicación fluida en entornos técnicos y una participación activa en equipos internacionales.',
   eslintAndPrettier: 'ESLint y Prettier',
@@ -212,6 +211,7 @@ export const es = {
   typescript: 'TypeScript',
   typescriptDescription:
     'Nivel avanzado enfocado en tipado estricto, genéricos, utility types, interfaces escalables y decoradores. Capacidad para diseñar arquitecturas de gran escala garantizando la solidez, seguridad de tipos y facilidad de refactorización.',
+  viewCV: 'Ver CV',
   webmcp: 'WebMCP',
   webmcpDescription:
     'Integración del Model Context Protocol (MCP) para agentes de IA en ecosistemas web. Diseño de herramientas, pipelines de ejecución, intercambio de contexto y automatización agéntica de tareas en plataformas web.',

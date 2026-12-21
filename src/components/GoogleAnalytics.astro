@@ -1,27 +1,31 @@
 ---
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() ?? '';
-const enabled = Boolean(import.meta.env.PROD && measurementId);
+import { isGAEnabled, PUBLIC_GA_MEASUREMENT_ID } from '@utils/analytics';
 
-if (import.meta.env.PROD && !measurementId) {
+// Display a warning message in the production environment in case I have forgotten to define PUBLIC_GA_MEASUREMENT_ID in the GitHub Actions secrets and variables.
+if (import.meta.env.PROD && !PUBLIC_GA_MEASUREMENT_ID) {
   console.warn(
     '[GoogleAnalytics] PUBLIC_GA_MEASUREMENT_ID is not set. Analytics is disabled in this build (injected via GitHub Secrets in production).',
   );
 }
 ---
 
-{enabled && (
+{isGAEnabled() && (
   <>
     <script
       is:inline
       async
-      src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
+      src={`https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GA_MEASUREMENT_ID}`}
     ></script>
 
-    <script define:vars={{ measurementId }}>
+    <script define:vars={{ measurementId: PUBLIC_GA_MEASUREMENT_ID }}>
       if (!window.__gaInitialized) {
         window.__gaInitialized = true;
         window.dataLayer = window.dataLayer || [];
 
+        /**
+         * Queues GA4 commands and events into `window.dataLayer`.
+         * Must use `arguments` because `gtag.js` expects Arguments objects in the queue.
+         */
         function gtag() {
           // eslint-disable-next-line prefer-rest-params
           window.dataLayer.push(arguments);
@@ -30,7 +34,14 @@ if (import.meta.env.PROD && !measurementId) {
         window.gtag = gtag;
         gtag('js', new Date());
         gtag('config', measurementId, { send_page_view: false });
+        onPageLoadView();
+      }
 
+      /**
+       * Registers an `astro:page-load` listener to send a manual `page_view` event
+       * to GA4 on both the initial load and each ClientRouter navigation.
+       */
+      function onPageLoadView() {
         document.addEventListener('astro:page-load', () => {
           gtag('event', 'page_view', {
             page_location: window.location.href,

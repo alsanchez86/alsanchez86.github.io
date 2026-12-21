@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { locale, t } = Astro.locals;
-const downloadCVHref = `/angel-sanchez-cv-${locale}.pdf`;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const viewCVHref = `${baseUrl}/angel-sanchez-cv-${locale}.pdf`;
 const { showPopovers = true } = Astro.props;
 const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
   return showPopovers
@@ -24,11 +25,13 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
   <li class="list-group-item">
     <a
       class="link-important"
-      href={downloadCVHref}
+      href={viewCVHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={t('downloadCV')}
-      {...getPopoverAttrs(t('downloadCV'))}
+      aria-label={t('viewCV')}
+      hreflang={locale}
+      data-ga-view-cv
+      {...getPopoverAttrs(t('viewCV'))}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -133,3 +136,18 @@ const getPopoverAttrs = (content: string): HTMLAttributes<'a'> => {
     </a>
   </li>
 </ul>
+
+<script>
+  import { trackEventClick } from '@utils/analytics';
+
+  trackEventClick('a[data-ga-view-cv]', 'view_cv', (element) => {
+    const link = element instanceof HTMLAnchorElement ? element : null;
+    const link_url = link?.href ?? '';
+    const locale = link?.hreflang || document.documentElement.lang;
+
+    return {
+      link_url,
+      locale,
+    };
+  });
+</script>
