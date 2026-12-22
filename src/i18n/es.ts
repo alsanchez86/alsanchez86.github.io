@@ -58,7 +58,7 @@ export const es = {
     'Alto nivel en la creación de visualizaciones de datos interactivas y complejas, renderizando gráficos SVG dinámicos mediante el uso profundo de escalas, ejes vectoriales, transiciones, layouts dirigidos por fuerzas y estructuras jerárquicas.',
   databasesAndSearch: 'Bases de datos y búsqueda',
   description:
-    '<p>Arquitecto de software con <strong>más de 15 años de experiencia</strong> especializado en aplicaciones web escalables de alta concurrencia, sistemas de componentes UI e integración de flujos agénticos e IA, respaldado por un perfil fullstack que facilita una visión global de la infraestructura y el producto.</p><p>Enfocado en maximizar la calidad del software (Clean Code, testing automatizado, control de deuda técnica) y liderar equipos, traduciendo los objetivos de negocio en estándares arquitectónicos sólidos y sostenibles.</p>',
+    '<p>Arquitecto de software con <strong>más de 16 años de experiencia</strong> especializado en aplicaciones web escalables de alta concurrencia, sistemas de componentes UI e integración de flujos agénticos e IA, respaldado por un perfil fullstack que facilita una visión global de la infraestructura y el producto.</p><p>Enfocado en maximizar la calidad del software (Clean Code, testing automatizado, control de deuda técnica) y liderar equipos, traduciendo los objetivos de negocio en estándares arquitectónicos sólidos y sostenibles.</p>',
   devopsAndTooling: 'DevOps, Cloud y Herramientas',
   discDominance: 'D (Dominancia)',
   discProfile: 'Perfil DISC',
@@ -138,7 +138,7 @@ export const es = {
   menuExperience: 'Experiencia',
   menuSkills: 'Habilidades',
   metaDescription:
-    'Arquitecto de Software Senior con más de 15 años de experiencia en aplicaciones web escalables, sistemas UI y flujos con agentes de IA.',
+    'Arquitecto de Software Senior con más de 16 años de experiencia en aplicaciones web escalables, sistemas UI y flujos con agentes de IA.',
   metaTitle: 'Ángel Sánchez - Arquitecto de Software Senior',
   mongodb: 'MongoDB',
   mongodbDescription:

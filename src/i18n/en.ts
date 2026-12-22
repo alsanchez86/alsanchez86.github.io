@@ -56,7 +56,7 @@ export const en = {
     'High proficiency in creating complex, interactive data visualizations, rendering dynamic SVG graphics through deep use of scales, vector axes, transitions, force-directed layouts, and hierarchical structures.',
   databasesAndSearch: 'Databases & Search',
   description:
-    '<p>Software architect with <strong>over 15 years of experience</strong> specializing in high-concurrency, scalable web applications, UI component systems, and the integration of agentic workflows and AI, backed by a cross-functional background in full-stack development that enables an end-to-end view of infrastructure and product.</p><p>Focused on maximizing software quality (Clean Code, automated testing, technical debt control) and leading teams, translating business goals into solid, sustainable architectural standards.</p>',
+    '<p>Software architect with <strong>over 16 years of experience</strong> specializing in high-concurrency, scalable web applications, UI component systems, and the integration of agentic workflows and AI, backed by a cross-functional background in full-stack development that enables an end-to-end view of infrastructure and product.</p><p>Focused on maximizing software quality (Clean Code, automated testing, technical debt control) and leading teams, translating business goals into solid, sustainable architectural standards.</p>',
   devopsAndTooling: 'DevOps, Cloud & Tooling',
   discDominance: 'D (Dominance)',
   discProfile: 'DISC Profile',
@@ -136,7 +136,7 @@ export const en = {
   menuExperience: 'Experience',
   menuSkills: 'Skills',
   metaDescription:
-    'Senior Software Architect with 15+ years of experience building scalable web applications, UI systems, and AI agent workflows.',
+    'Senior Software Architect with 16+ years of experience building scalable web applications, UI systems, and AI agent workflows.',
   metaTitle: 'Ángel Sánchez - Senior Software Architect',
   mongodb: 'MongoDB',
   mongodbDescription:
