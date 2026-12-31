@@ -51,6 +51,9 @@ export const en = {
   crealogixDescription:
     "<p>Full Stack Developer responsible for the end-to-end development and evolution of web applications and portals for leading FMCG brands, including the <strong>Danone S.A.</strong> corporate portal and <strong>Font Vella</strong>'s <strong>Eres Impulso</strong> web app.</p><p>Handled full-stack implementation using Angular, AngularJS, TypeScript, PHP (CodeIgniter), and SQL, alongside project maintenance, complex incident resolution, and continuous performance optimization to ensure operational stability.</p><p>Managed the GitHub workflow and repository administration, standardizing code conventions and authoring technical project documentation to guarantee long-term scalability.</p>",
   crealogixPosition: 'Full Stack Developer',
+  cssSass: 'CSS / Sass',
+  cssSassDescription:
+    'Scalable stylesheet architectures using BEM, Flexbox, CSS Grid, Custom Properties, fluid animations, and SCSS mixins/functions for responsive, maintainable UIs.',
   d3: 'D3',
   d3Description:
     'High proficiency in creating complex, interactive data visualizations, rendering dynamic SVG graphics through deep use of scales, vector axes, transitions, force-directed layouts, and hierarchical structures.',
@@ -108,9 +111,9 @@ export const en = {
   github: 'GitHub',
   githubDescription:
     'Advanced mastery of distributed version control, complex conflict resolution, branch protection policies, thorough code reviews via Pull Requests, and branching strategy design.',
-  htmlCssSass: 'HTML5 / CSS3 / Sass',
-  htmlCssSassDescription:
-    'Expert semantic markup (WCAG, ARIA) and scalable stylesheet architectures using BEM, Flexbox, CSS Grid, Custom Properties, fluid animations, and SCSS mixins/functions for responsive, accessible UIs.',
+  html: 'HTML',
+  htmlDescription:
+    'Expert semantic markup focused on web accessibility (WCAG, ARIA), structured document hierarchy, accessible forms, and SEO best practices.',
   java: 'Java',
   javaDescription:
     'Backend development using reactive, asynchronous principles. Building highly scalable web applications, managing MVC patterns, routing, and database integrations within the JVM ecosystem.',

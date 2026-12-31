@@ -32,7 +32,8 @@ export const experiences = [
         { name: Skill.Ember },
         { name: Skill.ReduxAndContextApi },
         { name: Skill.D3 },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
         { name: Skill.Tailwind },
         { name: Skill.FunctionalProgramming },
         { name: Skill.Webmcp },
@@ -76,7 +77,8 @@ export const experiences = [
         { name: Skill.ReactAndNextjs },
         { name: Skill.ReduxAndContextApi },
         { name: Skill.Rxjs },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Nodejs },
@@ -117,7 +119,8 @@ export const experiences = [
         { name: Skill.AngularAndAngularjs },
         { name: Skill.Bootstrap },
         { name: Skill.D3 },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
         { name: Skill.AnalyticsGtmDtm },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
@@ -151,7 +154,8 @@ export const experiences = [
         { name: Skill.Typescript },
         { name: Skill.AngularAndAngularjs },
         { name: Skill.Bootstrap },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Php },
@@ -178,7 +182,8 @@ export const experiences = [
         { name: Skill.Javascript },
         { name: Skill.AngularAndAngularjs },
         { name: Skill.Bootstrap },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Php },
@@ -209,7 +214,8 @@ export const experiences = [
       new SkillCategoryModel(SkillCategory.Frontend, [
         { name: Skill.Javascript },
         { name: Skill.Bootstrap },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Php },
@@ -233,7 +239,8 @@ export const experiences = [
     skillCategories: [
       new SkillCategoryModel(SkillCategory.Frontend, [
         { name: Skill.Javascript },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Php },
@@ -254,7 +261,8 @@ export const experiences = [
     skillCategories: [
       new SkillCategoryModel(SkillCategory.Frontend, [
         { name: Skill.Javascript },
-        { name: Skill.HtmlCssSass },
+        { name: Skill.Html },
+        { name: Skill.CssSass },
       ]),
       new SkillCategoryModel(SkillCategory.BackendAndApis, [
         { name: Skill.Php },

@@ -53,6 +53,9 @@ export const es = {
   crealogixDescription:
     '<p>Full Stack Developer responsable del desarrollo end-to-end y la evolución de aplicaciones y portales web para marcas líderes de gran consumo, destacando el portal corporativo de <strong>Danone S.A.</strong> y la web app <strong>Eres Impulso</strong> de <strong>Font Vella</strong>.</p><p>Implementación técnica fullstack con Angular, AngularJS, TypeScript, PHP (CodeIgniter) y SQL, además del mantenimiento evolutivo, resolución de incidencias complejas y optimización continua del rendimiento para asegurar la estabilidad operativa.</p><p>Gestión del flujo de trabajo y administración de repositorios en GitHub, estandarización de convenciones de código y elaboración de documentación técnica de proyecto para garantizar su escalabilidad.</p>',
   crealogixPosition: 'Full Stack Developer',
+  cssSass: 'CSS / Sass',
+  cssSassDescription:
+    'Arquitecturas de estilos escalables con BEM, Flexbox, CSS Grid, Custom Properties, animaciones fluidas y mixins/funciones SCSS para interfaces responsivas y mantenibles.',
   d3: 'D3',
   d3Description:
     'Alto nivel en la creación de visualizaciones de datos interactivas y complejas, renderizando gráficos SVG dinámicos mediante el uso profundo de escalas, ejes vectoriales, transiciones, layouts dirigidos por fuerzas y estructuras jerárquicas.',
@@ -110,9 +113,9 @@ export const es = {
   github: 'GitHub',
   githubDescription:
     'Dominio avanzado del control de versiones distribuido, resolución de conflictos complejos, políticas de protección de ramas, revisiones de código exhaustivas mediante Pull Requests y diseño de estrategias de ramificación.',
-  htmlCssSass: 'HTML5 / CSS3 / Sass',
-  htmlCssSassDescription:
-    'Marcado semántico experto (WCAG, ARIA) y arquitecturas de estilos escalables con BEM, Flexbox, CSS Grid, Custom Properties, animaciones fluidas y mixins/funciones SCSS para interfaces responsivas y accesibles.',
+  html: 'HTML',
+  htmlDescription:
+    'Marcado semántico experto enfocado en accesibilidad web (WCAG, ARIA), jerarquía documental estructurada, formularios accesibles y buenas prácticas de SEO.',
   java: 'Java',
   javaDescription:
     'Desarrollo backend utilizando principios asíncronos y reactivos. Construcción de aplicaciones web altamente escalables, gestión de patrones MVC, enrutamiento e integraciones de bases de datos en el ecosistema JVM.',
